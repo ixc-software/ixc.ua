@@ -30,7 +30,7 @@ Losses appear as sudden balance drops, ASR anomalies, or margin collapse on spec
 
 Fraud often shows in metrics before invoices:
 
-- ASR/ACD/PDD thresholds with actionable alerts (not unreadable email floods)
+- [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) thresholds with actionable alerts (not unreadable email floods)
 - Margin alerts when a destination turns negative
 - Scheduled autotests with recordings to catch FAS
 - Auto-block or deprioritize routes when quality fails
@@ -77,7 +77,7 @@ const ru = `**VoIP-фрод** может обнулить предоплатны
 
 ## Обнаружение
 
-- Пороги ASR/ACD/PDD с полезными алертами
+- Пороги [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) с полезными алертами
 - Алерты маржи
 - Автотесты с записями против FAS
 - Автоблок или понижение маршрута при падении качества
@@ -124,7 +124,7 @@ const uk = `**VoIP-фрод** може обнулити передплачени
 
 ## Виявлення
 
-- Пороги ASR/ACD/PDD із корисними сповіщеннями
+- Пороги [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) із корисними сповіщеннями
 - Сповіщення маржі
 - Автотести з записами проти FAS
 - Автоблок або зниження маршруту при падінні якості
@@ -173,7 +173,7 @@ const zh = `**VoIP 欺诈**可在数分钟内耗尽预付余额。当路由、�
 
 欺诈往往在发票之前就出现在指标中：
 
-- 带可操作告警的 ASR/ACD/PDD 阈值（而非无法阅读的邮件洪水）
+- 带可操作告警的 [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) 阈值（而非无法阅读的邮件洪水）
 - 目的地转负时的利润告警
 - 带录音的计划自动测试以捕捉 FAS
 - 质量失败时自动阻断或降低路由优先级

@@ -21,7 +21,7 @@ Each row is a prefix (or code), a price, a billing increment (6+6, 1+1), a curre
 - You leave a cheaper vendor unused because their new sheet never landed
 - Customer sell rates stay cheap while your cost moved — you fill volume and lose money
 
-Quality floors (ASR/ACD/PDD) cannot save a deck that is wrong.
+Quality floors ([ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip)) cannot save a deck that is wrong.
 
 ## The ingest problem
 
@@ -107,7 +107,7 @@ const ru = `**Rate deck** (тарифный лист) — это buy/sell пра
 - Более дешёвый вендор простаивает, потому что новый лист не загрузили
 - Sell клиенту остаётся дешёвым, а cost вырос — вы набираете объём и теряете деньги
 
-Пороги качества (ASR/ACD/PDD) не спасают неверный дек.
+Пороги качества ([ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip)) не спасают неверный дек.
 
 ## Проблема ingest
 
@@ -193,7 +193,7 @@ const uk = `**Rate deck** (тарифний лист) — це buy/sell прай
 - Дешевший вендор простоює, бо новий лист не завантажили
 - Sell клієнту лишається дешевим, а cost зріс — ви набираєте обсяг і втрачаєте гроші
 
-Пороги якості (ASR/ACD/PDD) не рятують хибний дек.
+Пороги якості ([ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip)) не рятують хибний дек.
 
 ## Проблема ingest
 
@@ -279,7 +279,7 @@ const zh = `**费率表（rate deck / rate sheet）** 是按前缀的买卖价�
 - 更便宜的供应商闲置，因为新表从未入库
 - 客户卖价仍便宜，而成本已升 — 你在冲量并亏钱
 
-ASR/ACD/PDD 质量门槛救不了一张错误的表。
+[ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) 质量门槛救不了一张错误的表。
 
 ## 入库问题
 

@@ -24,6 +24,45 @@ export type BlogCard = {
 
 export const blogCards: BlogCard[] = [
   {
+    "slug": "asr-acd-pdd-wholesale-voip",
+    "date": "2026-11-16",
+    "author": "Oleksii Vinogradov",
+    "category": "Guides",
+    "tags": [
+      "asr voip",
+      "acd voip",
+      "pdd voip",
+      "voip quality metrics",
+      "wholesale voip",
+      "softswitch",
+      "lcr"
+    ],
+    "image": "https://ixc.ua/blog/asr-acd-pdd-wholesale-voip-og.jpg",
+    "localImage": "/blog/asr-acd-pdd-wholesale-voip.webp",
+    "updated": "2026-11-16",
+    "imageObjectFit": "contain",
+    "en": {
+      "title": "ASR, ACD, and PDD Explained for Wholesale VoIP Operators",
+      "description": "Wholesale VoIP ASR, ACD, and PDD: what each KPI means, how they move margin, and when to alert, deprioritize, or auto-block a terminator.",
+      "excerpt": "What ASR, ACD, and PDD mean on a Class 4 switch, how they burn margin, and when to alert vs auto-block a terminator."
+    },
+    "ru": {
+      "title": "ASR, ACD и PDD для wholesale VoIP: что это и как бьёт по марже",
+      "description": "ASR, ACD и PDD в оптовом VoIP: что означает каждый KPI, как двигает маржу и когда алертить, деприоритизировать или автоблокировать терминатора.",
+      "excerpt": "Что значат ASR, ACD и PDD на Class 4 свитче, как жгут маржу и когда алерт vs автоблок терминатора."
+    },
+    "uk": {
+      "title": "ASR, ACD і PDD для wholesale VoIP: що це і як б’є по маржі",
+      "description": "ASR, ACD і PDD в оптовому VoIP: що означає кожен KPI, як рухає маржу і коли алертити, депріоритезувати або автоблокувати термінатора.",
+      "excerpt": "Що означають ASR, ACD і PDD на Class 4 свічі, як палять маржу і коли алерт vs автоблок термінатора."
+    },
+    "zh": {
+      "title": "面向批发 VoIP 运营商的 ASR、ACD 与 PDD 解析",
+      "description": "批发 VoIP 的 ASR、ACD 与 PDD：每个 KPI 的含义、如何推动利润，以及何时告警、降权或自动封锁落地供应商。",
+      "excerpt": "4 类交换机上 ASR、ACD、PDD 的含义，如何烧利润，以及何时告警或自动封锁落地。"
+    }
+  },
+  {
     "slug": "voip-rate-deck-management",
     "date": "2026-10-17",
     "author": "Oleksii Vinogradov",

@@ -26,7 +26,7 @@ Profitable networks usually combine **lowest cost with quality guards**.
 
 ## Data you need
 
-Accurate rate sheets with effective dates, live ASR/ACD/PDD per vendor, CPS/channel limits, and real-time margin by destination.
+Accurate rate sheets with effective dates, live [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) per vendor, CPS/channel limits, and real-time margin by destination.
 
 ## Common mistakes
 
@@ -63,7 +63,7 @@ const ru = `**LCR (Least Cost Routing)** — выбор терминации с 
 
 ## Нужные данные
 
-Актуальные тарифы, ASR/ACD/PDD в реальном времени, лимиты CPS/каналов, маржа по направлениям.
+Актуальные тарифы, [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) в реальном времени, лимиты CPS/каналов, маржа по направлениям.
 
 ## Типичные ошибки
 
@@ -100,7 +100,7 @@ const uk = `**LCR (Least Cost Routing)** — вибір термінації з 
 
 ## Потрібні дані
 
-Актуальні тарифи, ASR/ACD/PDD у реальному часі, ліміти CPS/каналів, маржа за напрямками.
+Актуальні тарифи, [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip) у реальному часі, ліміти CPS/каналів, маржа за напрямками.
 
 ## Типові помилки
 
@@ -139,7 +139,7 @@ const zh = `**LCR（Least Cost Routing，最低成本路由）**是批发 VoIP �
 
 ## 您需要的数据
 
-带生效日期的准确费率表、各供应商实时 ASR/ACD/PDD、CPS/通道限制，以及按目的地的实时利润。
+带生效日期的准确费率表、各供应商实时 [ASR/ACD/PDD](/blog/asr-acd-pdd-wholesale-voip)、CPS/通道限制，以及按目的地的实时利润。
 
 ## 常见错误
 
@@ -179,7 +179,7 @@ export const lcrRoutingPost: BlogPost = {
       },
       {
         q: 'What metrics should gate LCR decisions?',
-        a: 'At minimum ASR, ACD, PDD, and margin per prefix; many operators also require autotest proof before promoting a vendor.'
+        a: 'At minimum ASR, ACD, PDD, and margin per prefix (see the wholesale KPI guide); many operators also require autotest proof before promoting a vendor.'
       }
     ]
   },
@@ -201,7 +201,7 @@ export const lcrRoutingPost: BlogPost = {
       },
       {
         q: 'Какие метрики должны ограничивать LCR?',
-        a: 'Как минимум ASR, ACD, PDD и маржа по префиксу; многие требуют автотест перед включением поставщика.'
+        a: 'Как минимум ASR, ACD, PDD и маржа по префиксу (см. гайд по KPI опта); многие требуют автотест перед включением поставщика.'
       }
     ]
   },
@@ -223,7 +223,7 @@ export const lcrRoutingPost: BlogPost = {
       },
       {
         q: 'Які метрики мають обмежувати LCR?',
-        a: 'Щонайменше ASR, ACD, PDD і маржа за префіксом; багато хто вимагає автотест перед включенням постачальника.'
+        a: 'Щонайменше ASR, ACD, PDD і маржа за префіксом (див. гайд по KPI опту); багато хто вимагає автотест перед включенням постачальника.'
       }
     ]
   },
@@ -245,7 +245,7 @@ export const lcrRoutingPost: BlogPost = {
       },
       {
         q: '哪些指标应约束 LCR 决策？',
-        a: '至少包括 ASR、ACD、PDD 以及按前缀的利润；许多运营商还要求自动测试通过后才提升供应商。'
+        a: '至少包括 ASR、ACD、PDD 以及按前缀的利润（见批发 KPI 指南）；许多运营商还要求自动测试通过后才提升供应商。'
       }
     ]
   }
