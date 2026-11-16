@@ -499,8 +499,8 @@ export const asrAcdPddWholesaleVoipPost: BlogPost = {
     'softswitch',
     'lcr'
   ],
-  image: 'https://ixc.ua/blog/asr-acd-pdd-wholesale-voip-og.jpg',
-  localImage: '/blog/asr-acd-pdd-wholesale-voip.webp',
+  image: 'https://ixc.ua/blog/wholesale-voip-asr-acd-pdd-og.jpg',
+  localImage: '/blog/wholesale-voip-asr-acd-pdd.webp',
   imageObjectFit: 'contain',
   en: {
     title: 'ASR, ACD, and PDD Explained for Wholesale VoIP Operators',

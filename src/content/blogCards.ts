@@ -37,8 +37,8 @@ export const blogCards: BlogCard[] = [
       "softswitch",
       "lcr"
     ],
-    "image": "https://ixc.ua/blog/asr-acd-pdd-wholesale-voip-og.jpg",
-    "localImage": "/blog/asr-acd-pdd-wholesale-voip.webp",
+    "image": "https://ixc.ua/blog/wholesale-voip-asr-acd-pdd-og.jpg",
+    "localImage": "/blog/wholesale-voip-asr-acd-pdd.webp",
     "updated": "2026-11-16",
     "imageObjectFit": "contain",
     "en": {
