@@ -15,6 +15,25 @@ export type NewsCard = {
 
 export const newsCards: NewsCard[] = [
   {
+    "slug": "ixc-november-2026-update",
+    "date": "2026-11-30",
+    "link": "https://ixc.ua/news/ixc-november-2026-update",
+    "image": "https://ixc.ua/news/november-2026-og.jpg",
+    "local_image": "/news/november-2026-latest-update.jpg",
+    "en": {
+      "title": "November 2026 report — Routing-center traffic board, supplier re-rating, media-quality routing (WebV7 v7.1.48 → v7.1.78)"
+    },
+    "ru": {
+      "title": "Отчёт за ноябрь 2026 — доска трафика Routing center, пересчёт поставщика, маршрутизация по качеству медиа (WebV7 v7.1.48 → v7.1.78)"
+    },
+    "uk": {
+      "title": "Звіт за листопад 2026 — дошка трафіку Routing center, перерахунок постачальника, маршрутизація за якістю медіа (WebV7 v7.1.48 → v7.1.78)"
+    },
+    "zh": {
+      "title": "November 2026 report — Routing-center traffic board, supplier re-rating, media-quality routing (WebV7 v7.1.48 → v7.1.78)"
+    }
+  },
+  {
     "slug": "ixc-october-2026-update",
     "date": "2026-10-31",
     "link": "https://ixc.ua/news/ixc-october-2026-update",
