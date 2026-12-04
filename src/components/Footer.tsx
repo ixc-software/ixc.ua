@@ -2,9 +2,11 @@ import React from 'react';
 import { LocaleLink as Link } from './LocaleLink';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { PRODUCT_SLUGS, productCardTitle } from '../data/productCatalog';
+import { getSalesBrochureCopy } from '../data/salesBrochureCopy';
 
 export const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const brochure = getSalesBrochureCopy(language);
   return (
     <footer id="contact" className="footer">
       <div className="container">
@@ -47,6 +49,8 @@ export const Footer: React.FC = () => {
             <ul style={{ listStyle: 'none', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <li><Link to="/about-us">{t.nav.aboutUs}</Link></li>
               <li><Link to="/ixc-club">{t.ixcClub.title}</Link></li>
+              <li><Link to="/brochure/one-pager">{brochure.documentKindOne}</Link></li>
+              <li><Link to="/brochure/full">{brochure.documentKindFull}</Link></li>
               <li><Link to="/blog">{t.nav.blog}</Link></li>
               <li><Link to="/privacy-policy">{t.nav.privacyPolicy}</Link></li>
               <li><a href="mailto:sales@ixc.ua">{t.nav.contactUs}</a></li>
