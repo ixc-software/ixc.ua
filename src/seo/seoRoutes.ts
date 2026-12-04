@@ -114,6 +114,50 @@ export const seoRoutes = {
         '浏览 IXC 界面：主仪表盘、话务与 CDR 报表、访问列表、余额与利润、自动费率导入、实时余额、路由、监控、自动测试器与 24/7 NOC——含产品截图。'
     }
   } satisfies SeoPagePair,
+  brochureOnePager: {
+    en: {
+      title: 'IXC Softswitch — one-page brochure | IXC',
+      description:
+        'Carrier-grade VoIP softswitch one-pager: products, AI automation, IXC Club, customizations, API, and 24/7 NOC — since 1999.'
+    },
+    ru: {
+      title: 'IXC Softswitch — одностраничная брошюра | IXC',
+      description:
+        'Одностраничный обзор операторского VoIP-софтсвитча: продукты, AI, IXC Club, кастомизации, API и NOC 24/7 — с 1999 года.'
+    },
+    uk: {
+      title: 'IXC Softswitch — односторінкова брошура | IXC',
+      description:
+        'Односторінковий огляд операторського VoIP-софтсвіча: продукти, AI, IXC Club, кастомізації, API і NOC 24/7 — з 1999 року.'
+    },
+    zh: {
+      title: 'IXC Softswitch — 单页手册 | IXC',
+      description:
+        '运营商级 VoIP 软交换单页：产品、AI 自动化、IXC Club、定制、API 与 24/7 NOC——始于 1999。'
+    }
+  } satisfies SeoPagePair,
+  brochureFull: {
+    en: {
+      title: 'IXC Softswitch — full product brochure | IXC',
+      description:
+        'Full IXC brochure: 20 platform features, products, AI, Club, UI walkthrough, technical specification tables, and contact.'
+    },
+    ru: {
+      title: 'IXC Softswitch — полная брошюра | IXC',
+      description:
+        'Полная брошюра IXC: 20 функций платформы, продукты, AI, Club, обзор интерфейса, таблицы спецификаций и контакты.'
+    },
+    uk: {
+      title: 'IXC Softswitch — повна брошура | IXC',
+      description:
+        'Повна брошура IXC: 20 функцій платформи, продукти, AI, Club, огляд інтерфейсу, таблиці специфікацій і контакти.'
+    },
+    zh: {
+      title: 'IXC Softswitch — 完整产品手册 | IXC',
+      description:
+        'IXC 完整手册：20 项平台功能、产品、AI、Club、界面导览、技术规格表与联系方式。'
+    }
+  } satisfies SeoPagePair,
   blog: {
     en: {
       title: 'VoIP Blog — Softswitch Guides, Routing & Billing',

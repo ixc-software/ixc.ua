@@ -9,6 +9,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionHeading } from '../components/SectionHeading';
 import { PRODUCT_SLUGS, isProductSlug, productCardTitle, type ProductSlug } from '../data/productCatalog';
 import { getProductPageCopy } from '../data/productPageCopy';
+import { BrochurePdfLinks } from '../components/BrochurePdfLinks';
 
 const productIcons: Record<ProductSlug, React.ReactNode> = {
   softswitch: <Server size={40} />,
@@ -85,6 +86,7 @@ export const ProductPage = () => {
                   <Download size={18} /> {t.productPage.downloadSpecPdf}
                 </a>
               ) : null}
+              <BrochurePdfLinks />
             </div>
           </div>
 

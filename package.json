@@ -12,6 +12,7 @@
     "build:client": "vite build",
     "build:server": "vite build --ssr src/entry-server.tsx --outDir dist/server",
     "build:prerender": "tsx prerender.ts && rm -rf dist/server",
+    "export:brochures": "tsx scripts/export-brochures.ts",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -32,6 +33,9 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.14",
     "globals": "^15.11.0",
+    "playwright": "^1.56.1",
+    "qrcode": "^1.5.4",
+    "@types/qrcode": "^1.5.5",
     "postcss": "^8.5.15",
     "tailwindcss": "^3.4.19",
     "tsx": "^4.21.0",

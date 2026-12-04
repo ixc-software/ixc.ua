@@ -148,7 +148,7 @@ const locale: Translations = {
     subtitle: 'A comprehensive set of capabilities engineered for the demands of modern wholesale and retail VoIP operations.',
     learnMore: 'Learn more',
     items: [
-      { title: 'High Capacity', desc: 'Up to 4,000 VoIP channels per server, CPS up to 800, unlimited horizontal scalability.' },
+      { title: 'High Capacity', desc: '4,000+ VoIP channels per server, CPS 800+, unlimited horizontal scalability.' },
       { title: 'Intelligent Routing', desc: 'LCR, ASR/ACD, PDD, priority, percentage-based, A/B-number, time-based, and inheriting routing.' },
       { title: 'Protocol Flexibility', desc: 'SIP & H.323 with protocol transcoding. SMS (SMPP 3.4) support built-in.' },
       { title: 'Access List', desc: 'Built-in allow/deny number lists with auto-adding and auto-resetting features.' },

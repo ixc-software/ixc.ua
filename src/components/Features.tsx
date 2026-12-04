@@ -8,12 +8,13 @@ import {
 import { LocaleLink as Link } from './LocaleLink';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionHeading } from './SectionHeading';
+import { BrochurePdfLinks } from './BrochurePdfLinks';
 
 const features = [
   {
     icon: <Cpu size={22} />,
     title: 'High Capacity',
-    desc: 'Up to 4,000 VoIP channels per server, CPS up to 800, unlimited horizontal scalability.'
+    desc: '4,000+ VoIP channels per server, CPS 800+, unlimited horizontal scalability.'
   },
   {
     icon: <GitBranch size={22} />,
@@ -142,6 +143,7 @@ export const Features: React.FC = () => {
         <Link to="/platform-brochure" className="btn btn-outline">
           {t.features.learnMore} <ArrowRight size={18} />
         </Link>
+        <BrochurePdfLinks />
       </div>
     </section>
   );

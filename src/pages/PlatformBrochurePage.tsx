@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { brochureImageSrc } from '../data/platformBrochureTypes';
 import { getPlatformBrochureData } from '../data/platformBrochureContent';
+import { BrochurePdfLinks } from '../components/BrochurePdfLinks';
 
 export const PlatformBrochurePage = () => {
   const { t, language } = useLanguage();
@@ -102,6 +103,7 @@ export const PlatformBrochurePage = () => {
             <Link to="/" className="btn btn-outline">
               {b.ctaHome} <ArrowRight size={18} />
             </Link>
+            <BrochurePdfLinks />
           </div>
         </div>
       </section>

@@ -148,7 +148,7 @@ const locale: Translations = {
     subtitle: '面向现代批发与零售 VoIP 运营需求打造的全面能力集。',
     learnMore: '了解更多',
     items: [
-      { title: '高容量', desc: '每台服务器最多 4,000 条 VoIP 通道，CPS 最高 800，无限水平扩展。' },
+      { title: '高容量', desc: '每台服务器 4,000+ 条 VoIP 通道，CPS 800+，无限水平扩展。' },
       { title: '智能路由', desc: 'LCR、ASR/ACD、PDD、优先级、百分比、A/B 号码、分时与继承路由。' },
       { title: '协议灵活', desc: 'SIP 与 H.323 及协议转码。内置 SMS（SMPP 3.4）支持。' },
       { title: '访问列表', desc: '内置允许/拒绝号码列表，支持自动添加与自动重置。' },

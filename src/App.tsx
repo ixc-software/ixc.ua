@@ -1,4 +1,5 @@
 import './App.css';
+import './brochure.css';
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { DocumentMeta } from './components/DocumentMeta';
@@ -10,6 +11,7 @@ import { Home } from './pages/Home';
 import { blogCards, getPostPath } from './content/blogCards';
 import { hashToId, scrollToElementById } from './utils/scrollToElementId';
 import { URL_PREFIX_LANGUAGES } from './i18n/localePath';
+import { isBrochurePrintPath } from './utils/brochurePrint';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -38,6 +40,12 @@ const NewsArticle = lazy(() => import('./pages/NewsArticle').then((m) => ({ defa
 const PlatformBrochurePage = lazy(() =>
   import('./pages/PlatformBrochurePage').then((m) => ({ default: m.PlatformBrochurePage }))
 );
+const BrochureOnePager = lazy(() =>
+  import('./pages/BrochureOnePager').then((m) => ({ default: m.BrochureOnePager }))
+);
+const BrochureFullPage = lazy(() =>
+  import('./pages/BrochureFullPage').then((m) => ({ default: m.BrochureFullPage }))
+);
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })));
 const Blog = lazy(() => import('./pages/Blog').then((m) => ({ default: m.Blog })));
 const BlogPost = lazy(() => import('./pages/BlogPost').then((m) => ({ default: m.BlogPost })));
@@ -63,6 +71,16 @@ function makePageRoutes(prefix: string) {
       path={withPrefix(prefix, '/platform-brochure')}
       element={<PlatformBrochurePage />}
     />,
+    <Route
+      key={`${key}-one-pager`}
+      path={withPrefix(prefix, '/brochure/one-pager')}
+      element={<BrochureOnePager />}
+    />,
+    <Route
+      key={`${key}-full-brochure`}
+      path={withPrefix(prefix, '/brochure/full')}
+      element={<BrochureFullPage />}
+    />,
     <Route key={`${key}-blog`} path={withPrefix(prefix, '/blog')} element={<Blog />} />,
     <Route key={`${key}-blog-slug`} path={withPrefix(prefix, '/blog/:slug')} element={<BlogPost />} />,
     ...blogCards
@@ -84,13 +102,16 @@ function makePageRoutes(prefix: string) {
 }
 
 function App() {
+  const { pathname } = useLocation();
+  const printLayout = isBrochurePrintPath(pathname);
+
   return (
     <>
       <DocumentMeta />
-      <MeshBackground />
+      {!printLayout && <MeshBackground />}
       <ScrollToTop />
-      <div className="app-container">
-        <Header />
+      <div className={printLayout ? 'app-container app-container--brochure-print' : 'app-container'}>
+        {!printLayout && <Header />}
         <main>
           <Suspense fallback={null}>
           <Routes>
@@ -101,9 +122,9 @@ function App() {
           </Routes>
           </Suspense>
         </main>
-        <Footer />
+        {!printLayout && <Footer />}
       </div>
-      <FloatingContact />
+      {!printLayout && <FloatingContact />}
     </>
   );
 }

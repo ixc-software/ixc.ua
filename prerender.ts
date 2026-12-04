@@ -142,6 +142,8 @@ const staticRoutes = [
   '/ixc-club',
   '/privacy-policy',
   '/platform-brochure',
+  '/brochure/one-pager',
+  '/brochure/full',
   '/blog',
   '/products/softswitch',
   '/products/ixc-recording',

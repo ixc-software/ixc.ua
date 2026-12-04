@@ -6,6 +6,7 @@ import { LocaleLink as Link } from '../components/LocaleLink';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionHeading } from '../components/SectionHeading';
 import { CertificatesAndTrademarks } from '../components/CertificatesAndTrademarks';
+import { BrochurePdfLinks } from '../components/BrochurePdfLinks';
 
 const strengthIcons = [
   <Clock size={28} />,
@@ -97,6 +98,7 @@ export const AboutUs = () => {
             <Link to="/" className="btn btn-outline">
               {t.about.ctaExploreProducts} <ArrowRight size={18} />
             </Link>
+            <BrochurePdfLinks />
           </div>
         </div>
       </section>

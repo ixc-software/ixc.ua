@@ -220,6 +220,12 @@ export function getPageSeo(pathname: string, lang: Language, options?: GetPageSe
   if (path === '/platform-brochure') {
     return withDefaults(seoRoutes.platformBrochure[lang], path, lang);
   }
+  if (path === '/brochure/one-pager') {
+    return withDefaults(seoRoutes.brochureOnePager[lang], path, lang);
+  }
+  if (path === '/brochure/full') {
+    return withDefaults(seoRoutes.brochureFull[lang], path, lang);
+  }
   if (path === '/blog') {
     const url = getPageUrl(localizePath(path, lang));
     return withDefaults(seoRoutes.blog[lang], path, lang, {
