@@ -337,13 +337,11 @@
 
 /* Trust Banner & Marquee */
 .trust-banner {
-  padding: 3rem 0;
+  padding: 3rem 0 0;
   background: var(--bg-card);
   border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
   overflow: hidden;
   position: relative;
-  margin-bottom: 3rem;
 }
 
 .trust-stats {

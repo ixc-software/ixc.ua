@@ -10,6 +10,7 @@ export type SectionHeadingProps = {
   spacious?: boolean;
   className?: string;
   subtitleClassName?: string;
+  titleId?: string;
 };
 
 export function SectionHeading({
@@ -20,6 +21,7 @@ export function SectionHeading({
   spacious,
   className,
   subtitleClassName,
+  titleId,
 }: SectionHeadingProps) {
   return (
     <header
@@ -28,7 +30,7 @@ export function SectionHeading({
       <div className="section-heading-icon-wrap" aria-hidden="true">
         {icon}
       </div>
-      <h2 className="section-heading-title">{title}</h2>
+      <h2 id={titleId} className="section-heading-title">{title}</h2>
       {subtitle != null && subtitle !== '' ? (
         <p className={['section-heading-subtitle', subtitleClassName].filter(Boolean).join(' ')}>
           {subtitle}

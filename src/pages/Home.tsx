@@ -1,4 +1,5 @@
 import { Hero } from '../components/Hero';
+import { VideoShowcase } from '../components/VideoShowcase';
 import { AiIntegration } from '../components/AiIntegration';
 import { IxcClub } from '../components/IxcClub';
 import { Features } from '../components/Features';
@@ -13,6 +14,7 @@ export const Home = () => {
   return (
     <>
       <Hero />
+      <VideoShowcase />
       <AiIntegration />
       <IxcClub />
       <Products />

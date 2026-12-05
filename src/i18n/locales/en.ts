@@ -29,6 +29,44 @@ const locale: Translations = {
     since: 'Building Trust Since',
     clients: 'clients globally in the wholesale VoIP business.'
   },
+  showcase: {
+    title: 'See IXC in real carrier situations',
+    subtitle:
+      'One-minute films. Each takes a problem wholesale operators know and shows the IXC screen that deals with it.',
+    play: 'Play',
+    pause: 'Pause',
+    mute: 'Mute',
+    unmute: 'Unmute',
+    enterFullscreen: 'Full screen',
+    exitFullscreen: 'Exit full screen',
+    seek: 'Seek',
+    volume: 'Volume',
+    quality: 'Quality',
+    qualityHd: 'HD',
+    qualitySd: 'SD',
+    bookDemo: 'Book a demo',
+    buffering: 'Loading video',
+    playbackError: 'This film could not be played. Try again.',
+    filmsLabel: 'Films',
+    filmLabel: 'Film',
+    comingSoon: 'Coming soon',
+    close: 'Close',
+    films: {
+      trafficDrop: {
+        title: 'The traffic drop',
+        description:
+          'Traffic drops, the margin goes with it, and finance finds out three months later. See the report that shows minutes, margin, and profit per route.',
+      },
+      routeTests: {
+        title: 'The route that looks fine',
+        description: 'Test calls catch FAS and a bad route before the traffic does.',
+      },
+      callRecording: {
+        title: 'What the call actually said',
+        description: 'Recording, voice quality, and the reason a route should be dropped.',
+      },
+    },
+  },
   aiIntegration: {
     title: 'AI Automation for Voice & SMS Carriers',
     subtitle:

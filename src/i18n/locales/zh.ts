@@ -29,6 +29,44 @@ const locale: Translations = {
     since: '赢得信任始于',
     clients: '家全球批发 VoIP 客户。'
   },
+  showcase: {
+    title: '看 IXC 如何处理运营商的真实问题',
+    subtitle:
+      '每支影片约一分钟：一个批发运营商熟悉的问题，以及解决它的 IXC 界面。',
+    play: '播放',
+    pause: '暂停',
+    mute: '静音',
+    unmute: '取消静音',
+    enterFullscreen: '全屏',
+    exitFullscreen: '退出全屏',
+    seek: '进度',
+    volume: '音量',
+    quality: '画质',
+    qualityHd: 'HD',
+    qualitySd: 'SD',
+    bookDemo: '预约演示',
+    buffering: '正在加载视频',
+    playbackError: '无法播放影片，请重试。',
+    filmsLabel: '影片',
+    filmLabel: '影片',
+    comingSoon: '即将推出',
+    close: '关闭',
+    films: {
+      trafficDrop: {
+        title: '话务下降',
+        description:
+          '话务下降，利润随之流失，财务三个月后才发现。看看按路由显示分钟数、利润率和利润的报表。',
+      },
+      routeTests: {
+        title: '看起来正常的路由',
+        description: '测试呼叫会在话务发现问题之前找出 FAS 和劣质路由。',
+      },
+      callRecording: {
+        title: '通话里真正说了什么',
+        description: '录音、语音质量，以及这条路由为什么应该被切断。',
+      },
+    },
+  },
   aiIntegration: {
     title: '语音与 SMS 运营商的 AI 自动化',
     subtitle:

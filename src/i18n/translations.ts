@@ -91,6 +91,33 @@ export interface Translations {
     since: string;
     clients: string;
   };
+  showcase: {
+    title: string;
+    subtitle: string;
+    play: string;
+    pause: string;
+    mute: string;
+    unmute: string;
+    enterFullscreen: string;
+    exitFullscreen: string;
+    seek: string;
+    volume: string;
+    quality: string;
+    qualityHd: string;
+    qualitySd: string;
+    bookDemo: string;
+    buffering: string;
+    playbackError: string;
+    filmsLabel: string;
+    filmLabel: string;
+    comingSoon: string;
+    close: string;
+    films: {
+      trafficDrop: { title: string; description: string };
+      routeTests: { title: string; description: string };
+      callRecording: { title: string; description: string };
+    };
+  };
   aiIntegration: {
     title: string;
     subtitle: string;
