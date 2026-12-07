@@ -58,7 +58,7 @@ export const SHOWCASE_FILMS: ShowcaseFilm[] = [
     id: 'trafficDrop',
     status: 'ready',
     durationSec: 73.167,
-    uploadDate: '2026-11-30',
+    uploadDate: '2026-11-30T00:00:00+02:00',
     wide: byLang(false),
     tall: byLang(true),
   },
