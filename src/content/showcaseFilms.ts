@@ -19,6 +19,7 @@ export interface ShowcaseFilm {
   id: 'trafficDrop' | 'routeTests' | 'callRecording';
   status: 'ready' | 'soon';
   durationSec: number;
+  /** Full ISO 8601 datetime with a timezone, e.g. 2026-11-30T00:00:00+02:00. A date alone is rejected by Google. */
   uploadDate: string;
   wide: Record<VideoLanguage, ShowcaseCut> | null;
   tall: Record<VideoLanguage, ShowcaseCut> | null;

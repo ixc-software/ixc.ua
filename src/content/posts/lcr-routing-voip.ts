@@ -37,7 +37,7 @@ Accurate rate sheets with effective dates, live [ASR/ACD/PDD](/blog/asr-acd-pdd-
 
 ## Summary
 
-LCR drives wholesale margin. Pair cost ranking with quality thresholds, failover, [rate-deck updates](/blog/voip-rate-deck-management), and route testing before vendors enter the pool.`;
+LCR drives wholesale margin. Pair cost ranking with quality thresholds, failover, [rate-deck updates](/blog/voip-rate-deck-management), and route testing before vendors enter the pool. For the P&L view see [how wholesale companies make money](/blog/how-wholesale-voip-companies-make-money).`;
 
 const ru = `**LCR (Least Cost Routing)** — выбор терминации с минимальной стоимостью при соблюдении правил качества. На **софтсвитче** LCR — живая политика на каждый вызов, а не статичная таблица.
 
@@ -74,7 +74,7 @@ const ru = `**LCR (Least Cost Routing)** — выбор терминации с 
 
 ## Итог
 
-LCR определяет маржу опта. Сочетайте рейтинг стоимости с порогами качества, failover, [обновлением rate deck](/blog/voip-rate-deck-management) и тестами маршрутов.`;
+LCR определяет маржу опта. Сочетайте рейтинг стоимости с порогами качества, failover, [обновлением rate deck](/blog/voip-rate-deck-management) и тестами маршрутов. Картина P&L — [как оптовые компании зарабатывают](/blog/how-wholesale-voip-companies-make-money).`;
 
 const uk = `**LCR (Least Cost Routing)** — вибір термінації з мінімальною вартістю за дотримання правил якості. На **софтсвічі** LCR — жива політика на кожен виклик, а не статична таблиця.
 
@@ -111,7 +111,7 @@ const uk = `**LCR (Least Cost Routing)** — вибір термінації з 
 
 ## Підсумок
 
-LCR визначає маржу опту. Поєднуйте рейтинг вартості з порогами якості, failover, [оновленням rate deck](/blog/voip-rate-deck-management) і тестами маршрутів.`;
+LCR визначає маржу опту. Поєднуйте рейтинг вартості з порогами якості, failover, [оновленням rate deck](/blog/voip-rate-deck-management) і тестами маршрутів. Картина P&L — [як оптові компанії заробляють](/blog/how-wholesale-voip-companies-make-money).`;
 
 const zh = `**LCR（Least Cost Routing，最低成本路由）**是批发 VoIP 运营商在满足质量规则的前提下，以最低成本选择落地的方式。在**软交换**上，LCR 是每通呼叫上的实时策略——而不是静态电子表格。
 
@@ -150,7 +150,7 @@ const zh = `**LCR（Least Cost Routing，最低成本路由）**是批发 VoIP �
 
 ## 小结
 
-LCR 驱动批发利润。将成本排序与质量阈值、故障转移、[费率表更新](/blog/voip-rate-deck-management)以及供应商入池前的路由测试结合起来。`;
+LCR 驱动批发利润。将成本排序与质量阈值、故障转移、[费率表更新](/blog/voip-rate-deck-management)以及供应商入池前的路由测试结合起来。P&L 见[批发公司如何赚钱](/blog/how-wholesale-voip-companies-make-money)。`;
 
 export const lcrRoutingPost: BlogPost = {
   slug: 'lcr-routing-voip',

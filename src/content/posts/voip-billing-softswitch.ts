@@ -30,7 +30,7 @@ Finance needs accurate CDRs; operations needs them sooner:
 - CDR search for disputes
 - Alerts when balances cross thresholds
 
-Quality monitoring ties ASR drops to revenue risk on the same data.
+Quality monitoring ties ASR drops to revenue risk on the same data. See also [how wholesale companies make money](/blog/how-wholesale-voip-companies-make-money).
 
 ## Common failures
 
@@ -73,7 +73,7 @@ const ru = `Точный **биллинг VoIP** превращает минут
 - Поиск CDR для споров
 - Алерты по порогам баланса
 
-Мониторинг качества связывает падение ASR с риском выручки.
+Мониторинг качества связывает падение ASR с риском выручки. См. также [как оптовые компании зарабатывают](/blog/how-wholesale-voip-companies-make-money).
 
 ## Типичные сбои
 
@@ -116,7 +116,7 @@ const uk = `Точний **білінг VoIP** перетворює хвилин
 - Пошук CDR для спорів
 - Сповіщення за порогами балансу
 
-Моніторинг якості пов’язує падіння ASR із ризиком виручки.
+Моніторинг якості пов’язує падіння ASR із ризиком виручки. Див. також [як оптові компанії заробляють](/blog/how-wholesale-voip-companies-make-money).
 
 ## Типові збої
 
@@ -159,7 +159,7 @@ const zh = `准确的 **VoIP 计费**把已路由分钟转化为收入。在**�
 - 用于争议的 CDR 搜索
 - 余额越过阈值时的告警
 
-质量监控把 ASR 下降与同一数据上的收入风险联系起来。
+质量监控把 ASR 下降与同一数据上的收入风险联系起来。另见[批发公司如何赚钱](/blog/how-wholesale-voip-companies-make-money)。
 
 ## 常见故障
 

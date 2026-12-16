@@ -24,6 +24,44 @@ export type BlogCard = {
 
 export const blogCards: BlogCard[] = [
   {
+    "slug": "how-wholesale-voip-companies-make-money",
+    "date": "2026-12-15",
+    "author": "Oleksii Vinogradov",
+    "category": "Guides",
+    "tags": [
+      "wholesale voip",
+      "voip termination",
+      "wholesale margin",
+      "voip business",
+      "softswitch",
+      "lcr"
+    ],
+    "image": "https://ixc.ua/blog/wholesale-voip-new-year-margin-og.jpg",
+    "localImage": "/blog/wholesale-voip-new-year-margin.webp",
+    "updated": "2026-12-15",
+    "imageObjectFit": "contain",
+    "en": {
+      "title": "How Wholesale VoIP Companies Make Money (and Where Margin Dies)",
+      "description": "Wholesale VoIP profit: buy/sell spread, negative routes inside a green total, and two-way deals where one direction pays and the other does not.",
+      "excerpt": "A green total can hide negative routes. One direction of a two-way deal can pay while the other does not — plus the year-end desk list."
+    },
+    "ru": {
+      "title": "Как wholesale VoIP-компании зарабатывают (и где умирает маржа)",
+      "description": "Прибыль опта VoIP: buy/sell спред, минусовые маршруты внутри зелёного итога и обмен, где в одну сторону плюс, а во встречную минус.",
+      "excerpt": "Зелёный итог может прятать минусовые маршруты. В одну сторону commitment в плюсе, во встречную — в минусе. Плюс список стола к праздникам."
+    },
+    "uk": {
+      "title": "Як wholesale VoIP-компанії заробляють (і де помирає маржа)",
+      "description": "Прибуток опту VoIP: buy/sell спред, мінусові маршрути всередині зеленого підсумку і обмін, де в один бік плюс, а в зустрічний мінус.",
+      "excerpt": "Зелений підсумок може ховати мінусові маршрути. В один бік commitment у плюсі, у зустрічний — у мінусі. Плюс список столу до свят."
+    },
+    "zh": {
+      "title": "批发 VoIP 公司如何赚钱（以及利润死在哪里）",
+      "description": "批发 VoIP 利润：买卖价差、绿色合计里的负利润路由，以及送出去赚钱、收回来不赚的双向业务。",
+      "excerpt": "绿色合计可以藏住负利润路由。一个方向赚钱，对方送回来的方向不赚。另附年终清单。"
+    }
+  },
+  {
     "slug": "asr-acd-pdd-wholesale-voip",
     "date": "2026-11-16",
     "author": "Oleksii Vinogradov",

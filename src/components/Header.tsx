@@ -21,10 +21,19 @@ export const Header: React.FC = () => {
     <header className="header glass">
       <div className="container header-content">
         <LocaleLink to="/" className="logo">
-          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="IXC Logo" className="logo-img" />
+          <span className="logo-mark">
+            <img src={`${import.meta.env.BASE_URL}logo-holiday.png`} alt="IXC Logo" className="logo-holiday" />
+          </span>
           <h2 className="logo-text">IXC</h2>
         </LocaleLink>
-        
+
+        <div className="header-gap" aria-hidden="true">
+          <span className="snowflake snowflake-a" />
+          <span className="snowflake snowflake-b" />
+          <span className="snowflake snowflake-c" />
+          <span className="snowflake snowflake-d" />
+        </div>
+
         <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
           <LocaleLink to="/" onClick={() => setMenuOpen(false)}>{t.nav.home}</LocaleLink>
           <HashScrollLink to={{ pathname: '/', hash: 'products' }} onClick={() => setMenuOpen(false)}>
@@ -32,6 +41,11 @@ export const Header: React.FC = () => {
           </HashScrollLink>
           <LocaleLink to="/about-us" onClick={() => setMenuOpen(false)}>{t.nav.aboutUs}</LocaleLink>
         </nav>
+
+        <div className="header-gap" aria-hidden="true">
+          <span className="snowflake snowflake-e" />
+          <span className="snowflake snowflake-f" />
+        </div>
 
         <div className="header-actions">
           <div className="lang-switcher">

@@ -48,6 +48,22 @@
   flex-shrink: 0;
 }
 
+.logo-mark {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.logo-holiday {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 50px;
+  width: auto;
+  max-width: none;
+}
+
 .logo-text {
   font-weight: 800;
   font-size: 1.4rem;
@@ -207,6 +223,32 @@
   border-top: 1px solid rgba(255,255,255,0.1);
   text-decoration: none;
   transition: filter 0.15s ease;
+}
+
+.header-gap {
+  position: relative;
+  flex: 1 1 auto;
+  height: 80px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  background-image: url('/snowflakes.png?v=3');
+  background-repeat: no-repeat;
+}
+
+.snowflake-a { left: 8%; top: 8px; width: 18px; height: 18px; background-size: 108px 18px; background-position: 0 0; }
+.snowflake-b { left: 32%; top: 46px; width: 16px; height: 16px; background-size: 96px 16px; background-position: -16px 0; }
+.snowflake-c { left: 54%; top: 14px; width: 20px; height: 20px; background-size: 120px 20px; background-position: -40px 0; }
+.snowflake-d { left: 76%; top: 42px; width: 17px; height: 17px; background-size: 102px 17px; background-position: -51px 0; }
+.snowflake-e { left: 18%; top: 10px; width: 16px; height: 16px; background-size: 96px 16px; background-position: -64px 0; }
+.snowflake-f { left: 52%; top: 44px; width: 18px; height: 18px; background-size: 108px 18px; background-position: -90px 0; }
+
+@media (max-width: 768px) {
+  .snowflake-c,
+  .snowflake-e { display: none; }
 }
 
 .announcement-banner:hover {
