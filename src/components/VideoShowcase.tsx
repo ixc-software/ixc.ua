@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
-import { Maximize, Minimize2, MonitorPlay, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { Link2, Maximize, Minimize2, MonitorPlay, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { htmlLang } from '../i18n/translations';
 import { localizePath } from '../i18n/localePath';
@@ -8,9 +9,12 @@ import { SectionHeading } from './SectionHeading';
 import {
   PORTRAIT_MEDIA,
   SHOWCASE_FILMS,
+  SHOWCASE_HASH,
   absoluteAsset,
+  filmFromHash,
   isoDuration,
   preferHd,
+  showcaseFilmHash,
   showcaseSrc,
   videoLanguage,
   type ShowcaseFilm,
@@ -18,7 +22,7 @@ import {
 } from '../content/showcaseFilms';
 import './VideoShowcase.css';
 
-const VOLUME_KEY = 'ixc-showcase-volume';
+const VOLUME_KEY = 'ixc-showcase-volume-v2';
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -70,6 +74,8 @@ type IOSVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
 export function VideoShowcase() {
   const { language, t } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeId, setActiveId] = useState<ShowcaseFilm['id']>(SHOWCASE_FILMS[0].id);
   const film = SHOWCASE_FILMS.find((item) => item.id === activeId) ?? SHOWCASE_FILMS[0];
   const copy = t.showcase.films[film.id];
@@ -78,6 +84,7 @@ export function VideoShowcase() {
   const tall = film.tall?.[vlang] ?? null;
 
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [portrait, setPortrait] = useState(false);
   const [quality, setQuality] = useState<VideoQuality>('hd');
   const [started, setStarted] = useState(false);
@@ -208,11 +215,15 @@ export function VideoShowcase() {
     return el;
   };
 
+  const tryPlay = (el: HTMLVideoElement) => {
+    void el.play().catch(() => setPaused(true));
+  };
+
   const loadSrc = (el: HTMLVideoElement, next: string, time: number, resume: boolean) => {
     if (el.getAttribute('data-src') === next) {
       if (resume && el.paused) {
         if (el.ended) el.currentTime = 0;
-        void el.play().catch(() => setPaused(true));
+        tryPlay(el);
       }
       return;
     }
@@ -230,7 +241,7 @@ export function VideoShowcase() {
       const finish = () => {
         if (settled || token !== loadToken.current) return;
         settled = true;
-        if (resume) void el.play().catch(() => setPaused(true));
+        if (resume) tryPlay(el);
         else {
           setWaiting(false);
           setShowVideo(true);
@@ -245,7 +256,7 @@ export function VideoShowcase() {
       finish();
     };
     el.addEventListener('loadedmetadata', onReady, { once: true });
-    if (resume && time <= 0.2) void el.play().catch(() => setPaused(true));
+    if (resume && time <= 0.2) tryPlay(el);
   };
 
   const playFromGesture = () => {
@@ -380,6 +391,20 @@ export function VideoShowcase() {
     };
   }, []);
 
+  const filmShareUrl = (item: ShowcaseFilm) => {
+    const path = localizePath('/', languageRef.current);
+    return `${window.location.origin}${path === '/' ? '/' : path}#${showcaseFilmHash(item)}`;
+  };
+
+  const writeFilmHash = (item: ShowcaseFilm | null) => {
+    const nextHash = item ? showcaseFilmHash(item) : SHOWCASE_HASH;
+    if (location.hash.replace(/^#/, '') === nextHash) return;
+    void navigate(
+      { pathname: location.pathname, search: location.search, hash: nextHash },
+      { replace: item == null },
+    );
+  };
+
   const openFilm = (item: ShowcaseFilm) => {
     if (item.status !== 'ready') return;
     if (item.id !== filmRef.current.id) {
@@ -401,7 +426,10 @@ export function VideoShowcase() {
       filmRef.current = item;
       setActiveId(item.id);
     }
+    setCopied(false);
     setOpen(true);
+    const el = videoRef.current;
+    if (el) el.currentTime = 0;
     playFromGesture();
   };
 
@@ -409,6 +437,26 @@ export function VideoShowcase() {
     videoRef.current?.pause();
     if (document.fullscreenElement) void document.exitFullscreen();
     setOpen(false);
+    writeFilmHash(null);
+  };
+
+  const shareFilm = async () => {
+    const url = filmShareUrl(filmRef.current);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: titleRef.current, url });
+        return;
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt(t.showcase.copyLink, url);
+    }
   };
 
   useEffect(() => {
@@ -418,8 +466,7 @@ export function VideoShowcase() {
     frameRef.current?.focus();
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape' || document.fullscreenElement) return;
-      videoRef.current?.pause();
-      setOpen(false);
+      closeFilm();
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -428,30 +475,45 @@ export function VideoShowcase() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const linked = filmFromHash(location.hash);
+    if (linked) {
+      if (open && filmRef.current.id === linked.id) return;
+      openFilm(linked);
+      return;
+    }
+    if (open) {
+      videoRef.current?.pause();
+      if (document.fullscreenElement) void document.exitFullscreen();
+      setOpen(false);
+    }
+  }, [location.hash]);
+
   const played = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
-  const feature = SHOWCASE_FILMS.find((item) => item.status === 'ready') ?? film;
-  const featureCopy = t.showcase.films[feature.id];
-  const canonical = feature.wide?.[vlang];
   const embedPath = localizePath('/', language);
-  const jsonLd = canonical
-    ? JSON.stringify({
+  const jsonLd = SHOWCASE_FILMS.flatMap((item) => {
+    if (item.status !== 'ready') return [];
+    const canonical = item.wide?.[vlang];
+    if (!canonical) return [];
+    const itemCopy = t.showcase.films[item.id];
+    return [JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
-      name: featureCopy.title,
-      description: featureCopy.description,
+      name: itemCopy.title,
+      description: itemCopy.description,
       thumbnailUrl: absoluteAsset(canonical.poster),
-      uploadDate: feature.uploadDate,
-      duration: isoDuration(feature.durationSec),
+      uploadDate: item.uploadDate,
+      duration: isoDuration(item.durationSec),
       contentUrl: absoluteAsset(canonical.hd),
-      embedUrl: `${SITE_ORIGIN}${embedPath === '/' ? '/' : embedPath}#showcase`,
+      embedUrl: `${SITE_ORIGIN}${embedPath === '/' ? '/' : embedPath}#${showcaseFilmHash(item)}`,
       inLanguage: htmlLang[vlang],
       publisher: {
         '@type': 'Organization',
         name: 'IXC Software Distribution Corp.',
         logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/logo.png` },
       },
-    }).replace(/</g, '\\u003c')
-    : '';
+    }).replace(/</g, '\\u003c')];
+  });
 
   const onFrameClick = (event: MouseEvent<HTMLDivElement>) => {
     if (!playable) return;
@@ -506,13 +568,18 @@ export function VideoShowcase() {
           const cardTall = item.tall?.[vlang];
           const soon = item.status === 'soon';
           return (
-            <li key={item.id} className="showcase-card" data-soon={soon ? 'true' : undefined}>
+            <li
+              key={item.id}
+              className="showcase-card"
+              data-soon={soon ? 'true' : undefined}
+              data-holiday={item.holiday ? 'true' : undefined}
+            >
               <button
                 type="button"
                 className="showcase-card-thumb"
                 disabled={soon}
                 aria-label={soon ? `${itemCopy.title}, ${t.showcase.comingSoon}` : `${t.showcase.play}: ${itemCopy.title}`}
-                onClick={() => openFilm(item)}
+                onClick={() => writeFilmHash(item)}
               >
                 {cardWide && cardTall ? (
                   <picture>
@@ -568,6 +635,7 @@ export function VideoShowcase() {
           className="showcase-frame"
           data-chrome={!started || chrome || paused ? 'open' : 'closed'}
           data-show-video={showVideo ? 'true' : 'false'}
+          data-holiday={film.holiday ? 'true' : undefined}
           tabIndex={0}
           aria-label={copy.title}
           onClick={onFrameClick}
@@ -703,14 +771,22 @@ export function VideoShowcase() {
 
         <div className="showcase-lightbox-bar">
           <strong>{copy.title}</strong>
-          <a className="btn btn-primary" href="mailto:sales@ixc.ua">
-            {t.showcase.bookDemo}
-          </a>
+          <div className="showcase-lightbox-actions">
+            <button type="button" className="showcase-share" onClick={() => { void shareFilm(); }}>
+              <Link2 size={16} aria-hidden="true" />
+              {copied ? t.showcase.linkCopied : t.showcase.copyLink}
+            </button>
+            <a className="btn btn-primary" href="mailto:sales@ixc.ua">
+              {t.showcase.bookDemo}
+            </a>
+          </div>
         </div>
         </div>
       </div>
 
-      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
+      {jsonLd.map((entry) => (
+        <script key={entry} type="application/ld+json" dangerouslySetInnerHTML={{ __html: entry }} />
+      ))}
       </div>
     </section>
   );

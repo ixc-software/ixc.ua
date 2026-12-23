@@ -32,7 +32,7 @@ const locale: Translations = {
   showcase: {
     title: 'See IXC in real carrier situations',
     subtitle:
-      'One-minute films. Each takes a problem wholesale operators know and shows the IXC screen that deals with it.',
+      'Short films. Carrier situations, the IXC screens that deal with them, and notes from the company.',
     play: 'Play',
     pause: 'Pause',
     mute: 'Mute',
@@ -51,7 +51,14 @@ const locale: Translations = {
     filmLabel: 'Film',
     comingSoon: 'Coming soon',
     close: 'Close',
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied',
     films: {
+      ny2027: {
+        title: 'Merry Christmas and 2027',
+        description:
+          'A holiday greeting from the founder: what changed at IXC in 2026, and what comes next.',
+      },
       trafficDrop: {
         title: 'The traffic drop',
         description:

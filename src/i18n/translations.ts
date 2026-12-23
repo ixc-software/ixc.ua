@@ -112,7 +112,10 @@ export interface Translations {
     filmLabel: string;
     comingSoon: string;
     close: string;
+    copyLink: string;
+    linkCopied: string;
     films: {
+      ny2027: { title: string; description: string };
       trafficDrop: { title: string; description: string };
       routeTests: { title: string; description: string };
       callRecording: { title: string; description: string };

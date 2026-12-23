@@ -25,5 +25,6 @@ export function scrollToElementById(id: string): void {
 
 export function hashToId(hash: string): string {
   if (!hash) return '';
-  return hash.startsWith('#') ? hash.slice(1) : hash;
+  const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+  return raw.split('/')[0] ?? '';
 }

@@ -16,30 +16,37 @@ export interface ShowcaseCut {
 }
 
 export interface ShowcaseFilm {
-  id: 'trafficDrop' | 'routeTests' | 'callRecording';
+  id: 'ny2027' | 'trafficDrop' | 'routeTests' | 'callRecording';
+  /** URL slug used in `#showcase/{slug}`. */
+  slug: string;
   status: 'ready' | 'soon';
   durationSec: number;
   /** Full ISO 8601 datetime with a timezone, e.g. 2026-11-30T00:00:00+02:00. A date alone is rejected by Google. */
   uploadDate: string;
+  /** NY/Christmas card and player border. Only the holiday film uses this. */
+  holiday?: boolean;
   wide: Record<VideoLanguage, ShowcaseCut> | null;
   tall: Record<VideoLanguage, ShowcaseCut> | null;
 }
 
-const ROOT = `${import.meta.env.BASE_URL}media/showcase/traffic-drop/`;
+function filmRoot(folder: string): string {
+  return `${import.meta.env.BASE_URL}media/showcase/${folder}/`;
+}
 
-function cut(lang: VideoLanguage, tall: boolean): ShowcaseCut {
+function cut(root: string, lang: VideoLanguage, tall: boolean): ShowcaseCut {
   const stem = tall ? `${lang}-9x16` : lang;
   return {
-    hd: `${ROOT}${stem}.mp4`,
-    sd: `${ROOT}${stem}-sd.mp4`,
-    poster: `${ROOT}${stem}.webp`,
+    hd: `${root}${stem}.mp4`,
+    sd: `${root}${stem}-sd.mp4`,
+    poster: `${root}${stem}.webp`,
     posterWidth: tall ? 720 : 1280,
     posterHeight: tall ? 1280 : 720,
   };
 }
 
-function byLang(tall: boolean): Record<VideoLanguage, ShowcaseCut> {
-  return { en: cut('en', tall), ru: cut('ru', tall), zh: cut('zh', tall) };
+function byLang(folder: string, tall: boolean): Record<VideoLanguage, ShowcaseCut> {
+  const root = filmRoot(folder);
+  return { en: cut(root, 'en', tall), ru: cut(root, 'ru', tall), zh: cut(root, 'zh', tall) };
 }
 
 /**
@@ -56,16 +63,40 @@ const soon = {
 
 export const SHOWCASE_FILMS: ShowcaseFilm[] = [
   {
+    id: 'ny2027',
+    slug: 'ny-2027',
+    status: 'ready',
+    durationSec: 181.28,
+    uploadDate: '2026-12-23T00:00:00+02:00',
+    holiday: true,
+    wide: byLang('ny-2027', false),
+    tall: byLang('ny-2027', true),
+  },
+  {
     id: 'trafficDrop',
+    slug: 'traffic-drop',
     status: 'ready',
     durationSec: 73.167,
     uploadDate: '2026-11-30T00:00:00+02:00',
-    wide: byLang(false),
-    tall: byLang(true),
+    wide: byLang('traffic-drop', false),
+    tall: byLang('traffic-drop', true),
   },
-  { id: 'routeTests', ...soon },
-  { id: 'callRecording', ...soon },
+  { id: 'routeTests', slug: 'route-tests', ...soon },
+  { id: 'callRecording', slug: 'call-recording', ...soon },
 ];
+
+export const SHOWCASE_HASH = 'showcase';
+
+export function showcaseFilmHash(film: Pick<ShowcaseFilm, 'slug'>): string {
+  return `${SHOWCASE_HASH}/${film.slug}`;
+}
+
+export function filmFromHash(hash: string): ShowcaseFilm | null {
+  const raw = (hash.startsWith('#') ? hash.slice(1) : hash).replace(/^\/+|\/+$/g, '');
+  const [section, slug] = raw.split('/');
+  if (section !== SHOWCASE_HASH || !slug) return null;
+  return SHOWCASE_FILMS.find((film) => film.slug === slug && film.status === 'ready') ?? null;
+}
 
 export function videoLanguage(language: Language): VideoLanguage {
   if (language === 'ru') return 'ru';

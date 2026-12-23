@@ -32,7 +32,7 @@ const locale: Translations = {
   showcase: {
     title: '看 IXC 如何处理运营商的真实问题',
     subtitle:
-      '每支影片约一分钟：一个批发运营商熟悉的问题，以及解决它的 IXC 界面。',
+      '短片：运营商现场、对应的 IXC 界面，以及公司近况。',
     play: '播放',
     pause: '暂停',
     mute: '静音',
@@ -51,7 +51,14 @@ const locale: Translations = {
     filmLabel: '影片',
     comingSoon: '即将推出',
     close: '关闭',
+    copyLink: '复制链接',
+    linkCopied: '链接已复制',
     films: {
+      ny2027: {
+        title: '圣诞快乐，迎接 2027',
+        description:
+          '创始人的节日问候：2026 年 IXC 发生了什么，以及接下来要做什么。',
+      },
       trafficDrop: {
         title: '话务下降',
         description:
