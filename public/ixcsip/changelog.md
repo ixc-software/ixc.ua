@@ -1,18 +1,25 @@
 # ixcSIP changelog
 
-Current version: **0.1.4**
+Current version: **0.1.5**
 
 Each version lists what changed in plain words.
 
+## 0.1.5 — 2026-12-25
+
+Clearer changelog
+
+- The changelog now describes each version in plain words.
+- The public specifications and changelog stay free of private build details.
+
 ## 0.1.4 — 2026-12-25
 
-Calling and account handling were improved
+Hold, transfer, keypad, and recording
 
-- Calling and account handling were improved.
-- The phone screens were updated.
-- The Mac package was updated.
-- Desktop packaging and the public download files were updated.
-- Publish site specifications and changelog from every CI release.
+- You can hold, resume, mute, and transfer a call.
+- The in-call keypad sends tones, and you can choose how those tones are sent.
+- You can record a call. The recording is saved on this computer.
+- Account setup has more fields, including domain, login name, proxy, dial prefix, and dial plan. Each field has a short help note.
+- The download page now includes the product specifications and a changelog.
 
 ## 0.1.3 — 2026-12-24
 
