@@ -153,6 +153,7 @@ const staticRoutes = [
   '/products/ixc-autotester',
   '/products/sms-platform',
   '/products/google-api',
+  '/products/ixcsip',
   '/products/technical-specifications'
 ];
 

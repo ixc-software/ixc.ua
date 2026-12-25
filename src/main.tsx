@@ -7,6 +7,7 @@ import { ThemeProvider } from './ThemeProvider.tsx'
 import { LanguageProvider } from './i18n/LanguageProvider.tsx'
 import { languageFromPath } from './i18n/localePath'
 import { loadTranslations } from './i18n/loadLocale'
+import { loadIxcSipRelease, needsIxcSipRelease } from './data/ixcSipRelease'
 
 /** WebKit (esp. iOS): returning from another tab after opening an external link can leave the page non-scrollable. */
 function installScrollRestoreAfterLeavingTab() {
@@ -33,6 +34,9 @@ const container = document.getElementById('root')!
 
 async function boot() {
   await loadTranslations(languageFromPath(window.location.pathname))
+  if (needsIxcSipRelease(window.location.pathname)) {
+    await loadIxcSipRelease().catch(() => undefined)
+  }
   const app = (
     <StrictMode>
       <ThemeProvider>

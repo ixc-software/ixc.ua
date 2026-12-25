@@ -3,13 +3,14 @@ import { LocaleLink as Link } from '../components/LocaleLink';
 import { HashScrollLink } from '../components/HashScrollLink';
 import {
   Server, Shield, Activity, Bot, MessageSquare, Code,
-  ArrowRight, CheckCircle2, ArrowLeft, FileText, Download, Sparkles, Mic
+  ArrowRight, CheckCircle2, ArrowLeft, FileText, Download, Sparkles, Mic, Phone
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionHeading } from '../components/SectionHeading';
 import { PRODUCT_SLUGS, isProductSlug, productCardTitle, type ProductSlug } from '../data/productCatalog';
 import { getProductPageCopy } from '../data/productPageCopy';
 import { BrochurePdfLinks } from '../components/BrochurePdfLinks';
+import { IxcSipPage } from './IxcSipPage';
 
 const productIcons: Record<ProductSlug, React.ReactNode> = {
   softswitch: <Server size={40} />,
@@ -20,6 +21,7 @@ const productIcons: Record<ProductSlug, React.ReactNode> = {
   'ixc-autotester': <Bot size={40} />,
   'sms-platform': <MessageSquare size={40} />,
   'google-api': <Code size={40} />,
+  ixcsip: <Phone size={40} />,
   'technical-specifications': <FileText size={40} />
 };
 
@@ -29,6 +31,10 @@ export const ProductPage = () => {
   const validSlug = isProductSlug(slug) ? slug : undefined;
   const copy = validSlug ? getProductPageCopy(language, validSlug) : undefined;
   const title = validSlug ? productCardTitle(t, validSlug) : '';
+
+  if (validSlug === 'ixcsip') {
+    return <IxcSipPage />;
+  }
 
   if (!validSlug || !copy) {
     return (

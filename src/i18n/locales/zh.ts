@@ -100,6 +100,7 @@ const locale: Translations = {
       { title: '自动测试器', description: '主动生成自动测试呼叫并分析结果，确保路由质量。' },
       { title: 'SMS 平台', description: '批发短信路由、计费与 SMPP 3.4——外加 AI 分析与实时拒绝赌场、诈骗及被拦截 A2P，避免被运营商下线路。' },
       { title: 'Google API 集成', description: '与主流企业服务对接，扩展运营集成能力。' },
+      { title: 'ixcSIP', description: '适用于 Windows、macOS 与 Linux 的免费桌面 SIP 软电话。下载后即可通过任意 SIP 服务商或 PBX 通话。' },
       { title: '产品技术规格', description: '协议、容量、路由、安全、编解码、计费、报表与 24/7 NOC——集中于一份参考。' },
     ]
   },

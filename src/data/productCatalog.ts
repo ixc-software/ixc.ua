@@ -10,6 +10,7 @@ export const PRODUCT_SLUGS = [
   'ixc-autotester',
   'sms-platform',
   'google-api',
+  'ixcsip',
   'technical-specifications'
 ] as const;
 

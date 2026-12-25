@@ -100,6 +100,7 @@ const locale: Translations = {
       { title: 'Autotester', description: 'Ensure route quality by proactively generating automated test calls and analyzing the results.' },
       { title: 'SMS Platform', description: 'Wholesale SMS routing, billing, and SMPP 3.4 — plus AI analysis and real-time reject of casino, scam, and blocked A2P before carriers drop your routes.' },
       { title: 'Google API Integration', description: 'Enhance your operations with extended integration points mapping to leading enterprise services.' },
+      { title: 'ixcSIP', description: 'Free desktop SIP softphone for Windows, macOS, and Linux. Download and call through any SIP provider or PBX.' },
       { title: 'Product Technical Specifications', description: 'Protocols, capacity, routing, security, codecs, billing, reporting, and 24/7 NOC—consolidated in one reference.' },
     ]
   },

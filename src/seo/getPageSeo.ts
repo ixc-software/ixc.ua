@@ -236,7 +236,25 @@ export function getPageSeo(pathname: string, lang: Language, options?: GetPageSe
   const productMatch = path.match(/^\/products\/([^/]+)$/);
   if (productMatch) {
     const slug = productMatch[1];
-    if (isProductSlug(slug)) return withDefaults(seoRoutes.products[slug][lang], path, lang);
+    if (isProductSlug(slug)) {
+      const jsonLd =
+        slug === 'ixcsip'
+          ? [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'SoftwareApplication',
+                name: 'ixcSIP',
+                applicationCategory: 'CommunicationApplication',
+                operatingSystem: 'Windows, macOS, Linux',
+                description: seoRoutes.products.ixcsip[lang].description,
+                url: getPageUrl(localizePath(path, lang)),
+                downloadUrl: 'https://ixc.ua/products/ixcsip',
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+              }
+            ]
+          : undefined;
+      return withDefaults(seoRoutes.products[slug][lang], path, lang, jsonLd ? { jsonLd } : undefined);
+    }
     return withDefaults(seoRoutes.notFound[lang], path, lang);
   }
 

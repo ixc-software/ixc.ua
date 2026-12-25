@@ -154,6 +154,18 @@ const en: Record<ProductSlug, ProductPageCopy> = {
       'Zero manual effort — fully automated sync'
     ]
   },
+  ixcsip: {
+    subtitle: 'Free desktop SIP softphone for Windows, macOS, and Linux',
+    description:
+      'ixcSIP is a desktop SIP softphone from IXC. Install it, add a SIP account or call by IP, and talk. It is a phone app, not a SIP server or billing system. Download the current Windows, Apple Silicon Mac, or Linux package from this page.',
+    features: [
+      'SIP accounts and registration to a PBX or SIP server',
+      'Direct IP, domain, and SIP URI calls',
+      'Incoming and outgoing calls with hold, transfer, and DTMF',
+      'Windows 64-bit, macOS Apple Silicon, and Linux x86_64 packages',
+      'Live version, specifications, and changelog from the published release'
+    ]
+  },
   'technical-specifications': {
     subtitle: 'Technical specification overview',
     description:
@@ -353,6 +365,18 @@ const ru: Record<ProductSlug, ProductPageCopy> = {
       'Расширяемая библиотека поддерживаемых таблиц и данных',
       'Кастомные интеграции по запросу',
       'Без ручной работы — полностью автоматическая синхронизация'
+    ]
+  },
+  ixcsip: {
+    subtitle: 'Бесплатный настольный SIP-софтфон для Windows, macOS и Linux',
+    description:
+      'ixcSIP — настольный SIP-софтфон от IXC. Установите его, добавьте SIP-аккаунт или позвоните по IP. Это телефонное приложение, а не SIP-сервер и не биллинг. Скачайте текущий пакет для Windows, Mac на Apple Silicon или Linux.',
+    features: [
+      'SIP-аккаунты и регистрация на АТС или SIP-сервере',
+      'Прямые вызовы по IP, домену и SIP URI',
+      'Входящие и исходящие вызовы, удержание, перевод и DTMF',
+      'Пакеты Windows 64-bit, macOS Apple Silicon и Linux x86_64',
+      'Актуальная версия, спецификации и список изменений из опубликованного релиза'
     ]
   },
   'technical-specifications': {
@@ -556,6 +580,18 @@ const uk: Record<ProductSlug, ProductPageCopy> = {
       'Без ручної роботи — повністю автоматична синхронізація'
     ]
   },
+  ixcsip: {
+    subtitle: 'Безкоштовний настільний SIP-софтфон для Windows, macOS і Linux',
+    description:
+      'ixcSIP — настільний SIP-софтфон від IXC. Встановіть його, додайте SIP-акаунт або зателефонуйте за IP. Це телефонний застосунок, а не SIP-сервер і не білінг. Завантажте поточний пакет для Windows, Mac на Apple Silicon або Linux.',
+    features: [
+      'SIP-акаунти та реєстрація на АТС або SIP-сервері',
+      'Прямі виклики за IP, доменом і SIP URI',
+      'Вхідні та вихідні виклики, утримання, переведення та DTMF',
+      'Пакети Windows 64-bit, macOS Apple Silicon і Linux x86_64',
+      'Актуальна версія, специфікації та журнал змін з опублікованого релізу'
+    ]
+  },
   'technical-specifications': {
     subtitle: 'Огляд технічних характеристик',
     description:
@@ -755,6 +791,18 @@ const zh: Record<ProductSlug, ProductPageCopy> = {
       '持续扩展的受支持表格与数据库',
       '可按需提供定制集成',
       '零手工操作 — 全自动同步'
+    ]
+  },
+  ixcsip: {
+    subtitle: '适用于 Windows、macOS 与 Linux 的免费桌面 SIP 软电话',
+    description:
+      'ixcSIP 是 IXC 的桌面 SIP 软电话。安装后添加 SIP 账户或按 IP 呼叫即可通话。它是电话应用，不是 SIP 服务器或计费系统。请从本页下载当前的 Windows、Apple Silicon Mac 或 Linux 安装包。',
+    features: [
+      'SIP 账户，可注册到 PBX 或 SIP 服务器',
+      '按 IP、域名和 SIP URI 直呼',
+      '呼入呼出，支持保持、转移与 DTMF',
+      'Windows 64 位、macOS Apple Silicon 与 Linux x86_64 安装包',
+      '从已发布版本读取实时版本号、规格与更新日志'
     ]
   },
   'technical-specifications': {

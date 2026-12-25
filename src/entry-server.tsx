@@ -7,10 +7,14 @@ import { ThemeProvider } from './ThemeProvider'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { languageFromPath } from './i18n/localePath'
 import { loadTranslations } from './i18n/loadLocale'
+import { loadIxcSipRelease, needsIxcSipRelease } from './data/ixcSipRelease'
 
 export async function render(url = '/') {
   const location = `${import.meta.env.BASE_URL}${url.startsWith('/') ? url.slice(1) : url}`
   await loadTranslations(languageFromPath(location))
+  if (needsIxcSipRelease(url) || needsIxcSipRelease(location)) {
+    await loadIxcSipRelease().catch(() => undefined)
+  }
 
   const app = (
     <StrictMode>
