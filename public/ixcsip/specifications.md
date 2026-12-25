@@ -1,6 +1,6 @@
 # ixcSIP specifications
 
-Current version: **0.1.4**
+Current version: **0.1.5**
 
 ixcSIP Free is a desktop SIP softphone from IXC. It is a phone app
 for Windows, macOS, and Linux. It is not a SIP server and not a billing
@@ -28,7 +28,7 @@ Windows builds are 64-bit.
 | Item | Detail |
 |------|--------|
 | Product | ixcSIP Free desktop softphone |
-| Version | 0.1.4 |
+| Version | 0.1.5 |
 | Editions on the site | Free desktop packages |
 | Paid edition | Separate product later; no paid installer is published |
 | SIP stack | PJSIP 2.17 |
@@ -46,12 +46,13 @@ Windows builds are 64-bit.
 | Hang up | Ends the live call and returns to the dialer. | Available now |
 | Call history and statistics | Finished calls are listed. Counts and total duration are shown. | Available now |
 | Contacts | Save a number from the dialer or history. | Available now |
-| Hold, transfer, DTMF keypad | Hold a call, transfer it, send keypad tones. | Available now |
+| Hold, mute, transfer, DTMF keypad | Hold a call, mute it, transfer it, send keypad tones. | Available now |
+| Call recording | Record a call. The file is saved on this computer. | Available now |
 | TLS and SRTP | Encrypted SIP and encrypted call audio. | Later |
 | In-app update | The Update button installs a newer published build. | Available now |
 
-Account fields include display name, username, domain, registrar, password,
-and transport. Default transport is UDP. TCP is available.
+Account fields include display name, username, domain, login name, proxy,
+dial prefix, dial plan, and transport. Default transport is UDP. TCP is available.
 TLS transport is later work.
 
 ## Network
@@ -98,7 +99,7 @@ off and change the order in Settings.
 |--------|-------------------|--------|
 | Dialer | Type a number, use the phone keypad, start a call. | Available now |
 | Incoming call | See who is calling. Answer or decline. | Available now |
-| In call | Mute, keypad, hold, transfer, hang up, timer, mic and speaker. | Available now |
+| In call | Mute, keypad, hold, transfer, record, hang up, timer, mic and speaker. | Available now |
 | Contacts, history, statistics | Find people, redial, see call counts. | Available now |
 | Accounts and settings | Accounts, NAT, codecs, audio devices, skin, about. | Available now |
 | Skins | Light IXC Day, dark IXC Night, plus Heatwave and Lilac Soda. Switch without restart. | Available now |
