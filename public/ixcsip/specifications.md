@@ -1,6 +1,6 @@
 # ixcSIP specifications
 
-Current version: **0.1.5**
+Current version: **0.1.6**
 
 ixcSIP Free is a desktop SIP softphone from IXC. It is a phone app
 for Windows, macOS, and Linux. It is not a SIP server and not a billing
@@ -15,23 +15,25 @@ Version file: https://ixc.ua/ixcsip/VERSION
 | Windows 64-bit installer | `ixcsip-free-windows-x64.exe` | https://ixc.ua/ixcsip/ixcsip-free-windows-x64.exe |
 | macOS Apple Silicon installer | `ixcsip-free-macos-arm64.dmg` | https://ixc.ua/ixcsip/ixcsip-free-macos-arm64.dmg |
 | macOS Apple Silicon app zip | `ixcsip-free-macos-arm64.zip` | https://ixc.ua/ixcsip/ixcsip-free-macos-arm64.zip |
+| macOS Intel installer | `ixcsip-free-macos-x86_64.dmg` | https://ixc.ua/ixcsip/ixcsip-free-macos-x86_64.dmg |
+| macOS Intel app zip | `ixcsip-free-macos-x86_64.zip` | https://ixc.ua/ixcsip/ixcsip-free-macos-x86_64.zip |
 | Linux 64-bit tarball | `ixcsip-free-linux-x86_64.tar.gz` | https://ixc.ua/ixcsip/ixcsip-free-linux-x86_64.tar.gz |
 
 Changelog: https://ixc.ua/ixcsip/changelog.md
 Update manifest: https://ixc.ua/ixcsip/update.json
 
-macOS builds are Apple Silicon (arm64). Linux builds are x86_64.
-Windows builds are 64-bit.
+macOS builds are Apple Silicon (arm64) and Intel (x86_64).
+Linux builds are x86_64. Windows builds are 64-bit.
 
 ## What this release is
 
 | Item | Detail |
 |------|--------|
 | Product | ixcSIP Free desktop softphone |
-| Version | 0.1.5 |
+| Version | 0.1.6 |
 | Editions on the site | Free desktop packages |
 | Paid edition | Separate product later; no paid installer is published |
-| SIP stack | PJSIP 2.17 |
+| SIP stack | Standard SIP for desktop calling |
 | User interface | Qt 6 phone window |
 | Languages | English first |
 
@@ -114,6 +116,7 @@ The window is phone-shaped, about 380×720, and can be resized.
 |----------|---------|--------|
 | Windows 64-bit | `ixcsip-free-windows-x64.exe` | Available now |
 | macOS Apple Silicon | `ixcsip-free-macos-arm64.dmg` and `.zip` | Available now |
+| macOS Intel | `ixcsip-free-macos-x86_64.dmg` and `.zip` | Available now |
 | Linux x86_64 | `ixcsip-free-linux-x86_64.tar.gz` | Available now |
 | Desktop free MVP complete | Full free SIP feature set on desktop. | Later |
 | iOS and Android | Phone apps. | Later |

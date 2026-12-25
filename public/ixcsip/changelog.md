@@ -1,13 +1,22 @@
 # ixcSIP changelog
 
-Current version: **0.1.5**
+Current version: **0.1.6**
 
 Each version lists what changed in plain words.
 
+## 0.1.6 — 2026-12-25
+
+Intel Mac installers published
+
+- Intel Mac installers are published with the Apple Silicon, Windows, and Linux packages.
+- The public specifications list both Mac downloads.
+
 ## 0.1.5 — 2026-12-25
 
-Clearer changelog
+Intel Mac support
 
+- Mac installers are available for Apple Silicon and Intel Macs.
+- The in-app update installs the Mac package that matches this computer.
 - The changelog now describes each version in plain words.
 - The public specifications and changelog stay free of private build details.
 
