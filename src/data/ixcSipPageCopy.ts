@@ -18,8 +18,19 @@ export interface IxcSipPageCopy {
   macosHint: string;
   linux: string;
   linuxHint: string;
+  ios: string;
+  android: string;
   download: string;
+  bannerLead: string;
   platformsNote: string;
+  screensTitle: string;
+  screensIntro: string;
+  screensHint: string;
+  screensDialer: string;
+  screensContacts: string;
+  screensPrev: string;
+  screensNext: string;
+  screensAlt: string;
   overviewTitle: string;
   overview: string[];
   startTitle: string;
@@ -58,8 +69,19 @@ const en: IxcSipPageCopy = {
   macosHint: 'Apple Silicon DMG',
   linux: 'Linux',
   linuxHint: 'x86_64 tarball',
+  ios: 'iOS',
+  android: 'Android',
   download: 'Download',
+  bannerLead: 'A desktop SIP phone for everyday calling. Register to a PBX or SIP provider, or call by IP. Windows, macOS, iOS, and Android.',
   platformsNote: 'Windows 64-bit, macOS Apple Silicon, and Linux x86_64.',
+  screensTitle: 'Skins and screens',
+  screensIntro: 'Windows and macOS builds with IXC Day, IXC Night, Heatwave, and Lilac Soda. Light and dark mode switch in the app.',
+  screensHint: 'Scroll sideways to see every dialer and contacts screen.',
+  screensDialer: 'Dialer',
+  screensContacts: 'Contacts',
+  screensPrev: 'Previous screenshots',
+  screensNext: 'Next screenshots',
+  screensAlt: 'ixcSIP screenshots on Windows and macOS showing IXC Day, IXC Night, Heatwave, and Lilac Soda skins',
   overviewTitle: 'A desktop phone for SIP calling',
   overview: [
     'ixcSIP is a desktop SIP softphone from IXC. Install it, add a SIP account or call by IP, and talk. It is a phone app for the computer — not a SIP server, registrar, or billing system.',
@@ -96,7 +118,8 @@ const en: IxcSipPageCopy = {
     'Codecs you can enable and reorder: Opus, G.722, PCMA, PCMU, GSM, iLBC, Speex, L16',
     'STUN on by default, optional ICE, public address in call setup',
     'Microphone and speaker levels, device choice, ringtone and ringback',
-    'Light and dark skins, adjustable text size',
+    'Skins: IXC Day, IXC Night, Heatwave, and Lilac Soda',
+    'Light and dark mode, adjustable text size',
     'In-app update from the published ixc.ua release',
     'When the softphone connects to IXC Softswitch: one API key to get and update the full client config, one IXC Softswitch window to create a client with rates, routing, and the rest of the setup, and whitelist of the softphone public IP'
   ],
@@ -164,8 +187,19 @@ const ru: IxcSipPageCopy = {
   macosHint: 'DMG для Apple Silicon',
   linux: 'Linux',
   linuxHint: 'архив x86_64',
+  ios: 'iOS',
+  android: 'Android',
   download: 'Скачать',
+  bannerLead: 'Настольный SIP-телефон для повседневных звонков. Регистрация на АТС или у SIP-провайдера, либо вызов по IP. Windows, macOS, iOS и Android.',
   platformsNote: 'Windows 64-bit, macOS Apple Silicon и Linux x86_64.',
+  screensTitle: 'Скины и экраны',
+  screensIntro: 'Сборки Windows и macOS со скинами IXC Day, IXC Night, Heatwave и Lilac Soda. Светлый и тёмный режим переключаются в приложении.',
+  screensHint: 'Прокрутите в сторону, чтобы увидеть все экраны набора номера и контактов.',
+  screensDialer: 'Набор номера',
+  screensContacts: 'Контакты',
+  screensPrev: 'Предыдущие скриншоты',
+  screensNext: 'Следующие скриншоты',
+  screensAlt: 'Скриншоты ixcSIP на Windows и macOS со скинами IXC Day, IXC Night, Heatwave и Lilac Soda',
   overviewTitle: 'Настольный телефон для SIP-звонков',
   overview: [
     'ixcSIP — настольный SIP-софтфон от IXC. Установите его, добавьте SIP-аккаунт или позвоните по IP — и говорите. Это телефонное приложение для компьютера, а не SIP-сервер, регистратор или биллинг.',
@@ -202,7 +236,8 @@ const ru: IxcSipPageCopy = {
     'Кодеки с включением и порядком: Opus, G.722, PCMA, PCMU, GSM, iLBC, Speex, L16',
     'STUN по умолчанию, опциональный ICE, публичный адрес при установке вызова',
     'Уровни микрофона и динамика, выбор устройств, рингтон и гудки',
-    'Светлая и тёмная темы, размер текста',
+    'Скины: IXC Day, IXC Night, Heatwave и Lilac Soda',
+    'Светлый и тёмный режим, размер текста',
     'Обновление из приложения по релизу на ixc.ua',
     'Если софтфон подключён к IXC Softswitch: один API-ключ, чтобы получать и обновлять полную конфигурацию клиента, одно окно в IXC Softswitch, чтобы создать клиента вместе с тарифами, маршрутизацией и остальной настройкой, и whitelist публичного IP софтфона'
   ],
@@ -270,8 +305,19 @@ const uk: IxcSipPageCopy = {
   macosHint: 'DMG для Apple Silicon',
   linux: 'Linux',
   linuxHint: 'архів x86_64',
+  ios: 'iOS',
+  android: 'Android',
   download: 'Завантажити',
+  bannerLead: 'Настільний SIP-телефон для щоденних дзвінків. Реєстрація на АТС або в SIP-провайдера, або виклик за IP. Windows, macOS, iOS і Android.',
   platformsNote: 'Windows 64-bit, macOS Apple Silicon і Linux x86_64.',
+  screensTitle: 'Скіни та екрани',
+  screensIntro: 'Збірки Windows і macOS зі скінами IXC Day, IXC Night, Heatwave і Lilac Soda. Світлий і темний режим перемикаються в застосунку.',
+  screensHint: 'Прокрутіть убік, щоб побачити всі екрани набору номера та контактів.',
+  screensDialer: 'Набір номера',
+  screensContacts: 'Контакти',
+  screensPrev: 'Попередні скріншоти',
+  screensNext: 'Наступні скріншоти',
+  screensAlt: 'Скріншоти ixcSIP на Windows і macOS зі скінами IXC Day, IXC Night, Heatwave і Lilac Soda',
   overviewTitle: 'Настільний телефон для SIP-дзвінків',
   overview: [
     'ixcSIP — настільний SIP-софтфон від IXC. Встановіть його, додайте SIP-акаунт або зателефонуйте за IP — і говоріть. Це телефонний застосунок для комп’ютера, а не SIP-сервер, реєстратор чи білінг.',
@@ -308,7 +354,8 @@ const uk: IxcSipPageCopy = {
     'Кодеки з увімкненням і порядком: Opus, G.722, PCMA, PCMU, GSM, iLBC, Speex, L16',
     'STUN за замовчуванням, опційний ICE, публічна адреса під час встановлення виклику',
     'Рівні мікрофона й динаміка, вибір пристроїв, рингтон і гудки',
-    'Світла й темна теми, розмір тексту',
+    'Скіни: IXC Day, IXC Night, Heatwave і Lilac Soda',
+    'Світлий і темний режим, розмір тексту',
     'Оновлення з застосунку за релізом на ixc.ua',
     'Якщо софтфон підключений до IXC Softswitch: один API-ключ, щоб отримувати й оновлювати повну конфігурацію клієнта, одне вікно в IXC Softswitch, щоб створити клієнта разом із тарифами, маршрутизацією та рештою налаштувань, і whitelist публічної IP-адреси софтфона'
   ],
@@ -376,8 +423,19 @@ const zh: IxcSipPageCopy = {
   macosHint: 'Apple Silicon DMG',
   linux: 'Linux',
   linuxHint: 'x86_64 压缩包',
+  ios: 'iOS',
+  android: 'Android',
   download: '下载',
+  bannerLead: '面向日常通话的桌面 SIP 电话。可注册到 PBX 或 SIP 服务商，或按 IP 呼叫。支持 Windows、macOS、iOS 与 Android。',
   platformsNote: 'Windows 64 位、macOS Apple Silicon 与 Linux x86_64。',
+  screensTitle: '皮肤与界面',
+  screensIntro: 'Windows 与 macOS 版本提供 IXC Day、IXC Night、Heatwave 与 Lilac Soda 皮肤。可在应用内切换浅色与深色模式。',
+  screensHint: '左右滑动即可查看全部拨号盘与联系人界面。',
+  screensDialer: '拨号盘',
+  screensContacts: '联系人',
+  screensPrev: '上一组截图',
+  screensNext: '下一组截图',
+  screensAlt: 'Windows 与 macOS 上的 ixcSIP 截图，展示 IXC Day、IXC Night、Heatwave 与 Lilac Soda 皮肤',
   overviewTitle: '用于 SIP 通话的桌面电话',
   overview: [
     'ixcSIP 是 IXC 的桌面 SIP 软电话。安装后添加 SIP 账户或按 IP 呼叫即可通话。它是电脑上的电话应用，不是 SIP 服务器、注册服务器或计费系统。',
@@ -414,7 +472,8 @@ const zh: IxcSipPageCopy = {
     '可启用并调整顺序的编解码：Opus、G.722、PCMA、PCMU、GSM、iLBC、Speex、L16',
     '默认开启 STUN，可选 ICE，呼叫建立使用公网地址',
     '麦克风与扬声器电平、设备选择、铃声与回铃音',
-    '浅色与深色皮肤，可调文字大小',
+    '皮肤：IXC Day、IXC Night、Heatwave 与 Lilac Soda',
+    '浅色与深色模式，可调文字大小',
     '根据 ixc.ua 已发布版本进行应用内更新',
     '当软电话连接到 IXC Softswitch 时：一个 API 密钥即可获取并更新完整客户配置，在 IXC Softswitch 的一个窗口中创建客户（含费率、路由及其他设置），并将软电话公网 IP 加入白名单'
   ],

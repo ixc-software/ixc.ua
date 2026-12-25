@@ -9,7 +9,8 @@ import {
   FileText,
   History,
   HelpCircle,
-  Sparkles
+  Sparkles,
+  Palette
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { SectionHeading } from '../components/SectionHeading';
@@ -18,6 +19,15 @@ import { getIxcSipPageCopy } from '../data/ixcSipPageCopy';
 import { useIxcSipRelease } from '../hooks/useIxcSipRelease';
 import { IxcSipDownloads } from '../components/IxcSipDownloads';
 import { IxcSipMarkdown } from '../components/IxcSipMarkdown';
+import { IxcSipScreens } from '../components/IxcSipScreens';
+import { AndroidLogo, AppleLogo, WindowsLogo } from '../components/OsLogos';
+
+const HERO_CARDS = [
+  { src: '/products/ixcsip-ui/windows-ixc-night-dialer.webp', alt: 'ixcSIP Windows IXC Night dialer' },
+  { src: '/products/ixcsip-ui/macos-ixc-day-dialer.webp', alt: 'ixcSIP macOS IXC Day dialer' },
+  { src: '/products/ixcsip-ui/macos-heatwave-dialer.webp', alt: 'ixcSIP Heatwave dialer' },
+  { src: '/products/ixcsip-ui/macos-lilac-soda-contacts.webp', alt: 'ixcSIP Lilac Soda contacts' }
+] as const;
 
 export function IxcSipPage() {
   const { language, t } = useLanguage();
@@ -36,22 +46,38 @@ export function IxcSipPage() {
 
   return (
     <div className="page-content">
-      <section className="page-hero">
+      <section className="page-hero ixcsip-page-hero">
         <div className="container">
           <p className="page-breadcrumb">
             <Link to="/">{t.nav.home}</Link> / <Link to="/#products">{t.nav.products}</Link> / {title}
           </p>
-          <div className="product-hero-layout">
-            <div className="product-hero-icon glass">
-              <Phone size={40} />
-            </div>
-            <div>
+          <div className="ixcsip-hero">
+            <div className="ixcsip-hero-copy">
               <p className="ixcsip-edition">{copy.freeEdition}</p>
               <h1>{title}</h1>
-              <p className="page-hero-subtitle">{copy.subtitle}</p>
+              <p className="page-hero-subtitle">{copy.bannerLead}</p>
               <p className="ixcsip-version" aria-live="polite">
                 {versionText}
               </p>
+              <div className="ixcsip-hero-platforms" aria-label={`${copy.windows}, ${copy.macos}, ${copy.ios}, ${copy.android}`}>
+                <span><WindowsLogo size={22} title="" /> {copy.windows}</span>
+                <span><AppleLogo size={22} title="" /> {copy.macos}</span>
+                <span><AppleLogo size={22} title="" /> {copy.ios}</span>
+                <span><AndroidLogo size={22} title="" /> {copy.android}</span>
+              </div>
+              <a href="#download" className="btn btn-primary ixcsip-hero-cta">
+                {copy.downloadTitle} <ArrowRight size={18} />
+              </a>
+            </div>
+            <div className="ixcsip-hero-stack" aria-hidden="true">
+              {HERO_CARDS.map((card, i) => (
+                <img
+                  key={card.src}
+                  className={`ixcsip-hero-card ixcsip-hero-card-${i + 1}`}
+                  src={card.src}
+                  alt=""
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -61,6 +87,11 @@ export function IxcSipPage() {
         <SectionHeading spacious icon={<Download size={32} />} title={copy.downloadTitle} subtitle={copy.downloadIntro} />
         <IxcSipDownloads copy={copy} release={release} />
         <p className="ixcsip-platforms-note">{copy.platformsNote}</p>
+      </section>
+
+      <section className="section container" id="screens">
+        <SectionHeading spacious icon={<Palette size={32} />} title={copy.screensTitle} subtitle={copy.screensIntro} />
+        <IxcSipScreens copy={copy} />
       </section>
 
       <section className="section container">

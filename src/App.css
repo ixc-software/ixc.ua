@@ -2390,7 +2390,7 @@
   justify-content: center;
   gap: 0.35rem;
   padding: 0.55rem 0.3rem 0.5rem;
-  color: var(--text-primary);
+  color: #1c3249;
   background: #ffffff;
   border: 1px solid var(--border-color);
   text-decoration: none;
@@ -2408,7 +2408,7 @@
   transform: translateY(-2px);
   border-color: var(--accent-color);
   box-shadow: 0 8px 18px rgba(28, 50, 73, 0.12);
-  color: var(--text-primary);
+  color: #1c3249;
 }
 
 .ixcsip-edition {
@@ -2457,6 +2457,7 @@
   align-items: center;
   justify-content: center;
   background: #ffffff;
+  color: #1c3249;
   border: 1px solid var(--border-color);
   box-shadow: 0 6px 16px rgba(28, 50, 73, 0.08);
 }
@@ -2496,6 +2497,217 @@
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 1.5rem;
+}
+
+.ixcsip-gallery-wrap {
+  position: relative;
+}
+
+.ixcsip-gallery-hint {
+  margin: 0 0 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.ixcsip-gallery-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ixcsip-gallery-nav {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ixcsip-gallery-nav:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.ixcsip-gallery {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  padding: 0.25rem 0.15rem 0.9rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ixcsip-gallery:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+.ixcsip-gallery-card {
+  flex: 0 0 auto;
+  width: min(228px, 74vw);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.ixcsip-gallery-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  background: #0d1520;
+}
+
+.ixcsip-gallery-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.65rem;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ixcsip-gallery-card figcaption svg {
+  flex: none;
+  color: var(--text-primary);
+}
+
+.ixcsip-page-hero {
+  text-align: left;
+  padding: 2.4rem 0 2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(79, 124, 172, 0.22), transparent 34%),
+    linear-gradient(180deg, var(--bg-card) 0%, var(--bg-color) 100%);
+}
+
+.ixcsip-page-hero h1 {
+  font-size: 3.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ixcsip-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.ixcsip-hero-copy .page-hero-subtitle {
+  margin: 0;
+  max-width: 36rem;
+}
+
+.ixcsip-hero-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.ixcsip-hero-platforms span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 50, 73, 0.12);
+  color: #1c3249;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ixcsip-hero-cta {
+  margin-top: 0.25rem;
+}
+
+.ixcsip-hero-stack {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+}
+
+.ixcsip-hero-card {
+  position: absolute;
+  width: min(196px, 40%);
+  height: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 50px rgba(8, 16, 28, 0.35);
+  background: #0d1520;
+}
+
+.ixcsip-hero-card-1 {
+  left: 4%;
+  top: 58px;
+  transform: rotate(-10deg);
+  z-index: 1;
+}
+
+.ixcsip-hero-card-2 {
+  left: 24%;
+  top: 18px;
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.ixcsip-hero-card-3 {
+  left: 44%;
+  top: 46px;
+  transform: rotate(5deg);
+  z-index: 3;
+}
+
+.ixcsip-hero-card-4 {
+  left: 58%;
+  top: 86px;
+  transform: rotate(11deg);
+  z-index: 4;
+}
+
+@media (max-width: 900px) {
+  .ixcsip-page-hero {
+    text-align: center;
+  }
+
+  .ixcsip-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .ixcsip-hero-copy .page-hero-subtitle,
+  .ixcsip-hero-platforms,
+  .ixcsip-hero-cta {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ixcsip-hero-platforms {
+    justify-content: center;
+  }
+
+  .ixcsip-hero-stack {
+    width: 100%;
+    min-height: 460px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .ixcsip-hero-card {
+    width: min(168px, 42%);
+  }
 }
 
 .ixcsip-subhead {
@@ -2593,6 +2805,10 @@
   .ixcsip-download-grid,
   .ixcsip-feature-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ixcsip-gallery-card {
+    width: min(280px, 78vw);
   }
 }
 

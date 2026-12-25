@@ -17,8 +17,20 @@ export function AppleLogo({ size = 28, title = 'macOS' }: LogoProps) {
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden={title ? undefined : true} role="img">
       {title ? <title>{title}</title> : null}
       <path
-        fill="#111111"
+        fill="currentColor"
         d="M16.37 12.63c.03 3.02 2.65 4.03 2.68 4.04-.02.07-.42 1.44-1.38 2.85-.83 1.21-1.7 2.42-3.06 2.44-1.34.03-1.77-.79-3.3-.79s-2.01.77-3.27.82c-1.31.05-2.31-1.32-3.15-2.53-1.71-2.48-3.02-7-1.26-10.05.87-1.52 2.43-2.48 4.12-2.51 1.29-.02 2.5.87 3.3.87.79 0 2.27-1.07 3.83-.91.65.03 2.48.26 3.65 1.98-.09.06-2.18 1.27-2.16 3.79zM14.5 6.3c.7-.85 1.17-2.03 1.04-3.2-1.01.04-2.23.67-2.95 1.52-.65.75-1.22 1.95-1.07 3.1 1.12.09 2.27-.57 2.98-1.42z"
+      />
+    </svg>
+  );
+}
+
+export function AndroidLogo({ size = 28, title = 'Android' }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden={title ? undefined : true} role="img">
+      {title ? <title>{title}</title> : null}
+      <path
+        fill="#3DDC84"
+        d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.86-.5l-1.88 3.24A7.9 7.9 0 0 0 12 8.1a7.9 7.9 0 0 0-4.7.94L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A6.7 6.7 0 0 0 4 14.7V19a1.5 1.5 0 0 0 1.5 1.5h1V22a1 1 0 1 0 2 0v-1.5h7V22a1 1 0 1 0 2 0v-1.5h1A1.5 1.5 0 0 0 20 19v-4.3a6.7 6.7 0 0 0-2.4-5.22zM9 13.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
       />
     </svg>
   );
