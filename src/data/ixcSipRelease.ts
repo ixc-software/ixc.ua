@@ -3,6 +3,7 @@ export const IXCSIP_RELEASE_ORIGIN = 'https://ixc.ua/ixcsip';
 export const IXCSIP_DOWNLOADS = {
   windows: `${IXCSIP_RELEASE_ORIGIN}/ixcsip-free-windows-x64.exe`,
   macosDmg: `${IXCSIP_RELEASE_ORIGIN}/ixcsip-free-macos-arm64.dmg`,
+  macosIntelDmg: `${IXCSIP_RELEASE_ORIGIN}/ixcsip-free-macos-x86_64.dmg`,
   linux: `${IXCSIP_RELEASE_ORIGIN}/ixcsip-free-linux-x86_64.tar.gz`
 } as const;
 
@@ -68,12 +69,13 @@ export async function loadIxcSipRelease(options?: { force?: boolean }): Promise<
   if (!options?.force && inflight) return inflight;
 
   inflight = (async () => {
-    const [versionRes, specsRes, changelogRes, windows, macosDmg, linux] = await Promise.all([
+    const [versionRes, specsRes, changelogRes, windows, macosDmg, macosIntelDmg, linux] = await Promise.all([
       fetchText('VERSION').catch(() => ({ ok: false, status: 0, text: '' })),
       fetchText('specifications.md').catch(() => ({ ok: false, status: 0, text: '' })),
       fetchText('changelog.md').catch(() => ({ ok: false, status: 0, text: '' })),
       fetchSize(IXCSIP_DOWNLOADS.windows),
       fetchSize(IXCSIP_DOWNLOADS.macosDmg),
+      fetchSize(IXCSIP_DOWNLOADS.macosIntelDmg),
       fetchSize(IXCSIP_DOWNLOADS.linux)
     ]);
 
@@ -83,7 +85,7 @@ export async function loadIxcSipRelease(options?: { force?: boolean }): Promise<
       changelog: changelogRes.ok ? changelogRes.text : null,
       specsMissing: specsRes.status === 404,
       changelogMissing: changelogRes.status === 404,
-      sizes: { windows, macosDmg, linux },
+      sizes: { windows, macosDmg, macosIntelDmg, linux },
       fetchedAt: Date.now()
     };
     cache = next;

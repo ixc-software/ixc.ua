@@ -367,22 +367,22 @@ export const seoRoutes = {
       en: {
         title: 'ixcSIP — Free Desktop SIP Softphone for Windows, macOS, Linux',
         description:
-          'Download ixcSIP Free: desktop SIP softphone for Windows, Apple Silicon Mac, and Linux. Register to any SIP provider or PBX, or call by IP. Live version, specifications, and changelog.'
+          'Download ixcSIP Free: desktop SIP softphone for Windows, Apple Silicon Mac, Intel Mac, and Linux. Register to any SIP provider or PBX, or call by IP. Live version, specifications, and changelog.'
       },
       ru: {
         title: 'ixcSIP — бесплатный настольный SIP-софтфон для Windows, macOS, Linux',
         description:
-          'Скачайте ixcSIP Free: настольный SIP-софтфон для Windows, Mac на Apple Silicon и Linux. Регистрация на любом SIP-провайдере или АТС, вызовы по IP. Актуальная версия, спецификации и список изменений.'
+          'Скачайте ixcSIP Free: настольный SIP-софтфон для Windows, Mac на Apple Silicon, Mac на Intel и Linux. Регистрация на любом SIP-провайдере или АТС, вызовы по IP. Актуальная версия, спецификации и список изменений.'
       },
       uk: {
         title: 'ixcSIP — безкоштовний настільний SIP-софтфон для Windows, macOS, Linux',
         description:
-          'Завантажте ixcSIP Free: настільний SIP-софтфон для Windows, Mac на Apple Silicon і Linux. Реєстрація на будь-якому SIP-провайдері або АТС, виклики за IP. Актуальна версія, специфікації та журнал змін.'
+          'Завантажте ixcSIP Free: настільний SIP-софтфон для Windows, Mac на Apple Silicon, Mac на Intel і Linux. Реєстрація на будь-якому SIP-провайдері або АТС, виклики за IP. Актуальна версія, специфікації та журнал змін.'
       },
       zh: {
         title: 'ixcSIP — 适用于 Windows、macOS、Linux 的免费桌面 SIP 软电话',
         description:
-          '下载 ixcSIP Free：适用于 Windows、Apple Silicon Mac 与 Linux 的桌面 SIP 软电话。可注册到任意 SIP 服务商或 PBX，或按 IP 呼叫。实时版本、规格与更新日志。'
+          '下载 ixcSIP Free：适用于 Windows、Apple Silicon Mac、Intel Mac 与 Linux 的桌面 SIP 软电话。可注册到任意 SIP 服务商或 PBX，或按 IP 呼叫。实时版本、规格与更新日志。'
       }
     } satisfies SeoPagePair,
     'technical-specifications': {

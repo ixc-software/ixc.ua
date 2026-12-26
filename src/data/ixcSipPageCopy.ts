@@ -16,6 +16,11 @@ export interface IxcSipPageCopy {
   windowsHint: string;
   macos: string;
   macosHint: string;
+  macosSilicon: string;
+  macosSiliconShort: string;
+  macosIntel: string;
+  macosIntelHint: string;
+  macosIntelShort: string;
   linux: string;
   linuxHint: string;
   ios: string;
@@ -67,13 +72,18 @@ const en: IxcSipPageCopy = {
   windowsHint: '64-bit installer',
   macos: 'macOS',
   macosHint: 'Apple Silicon DMG',
+  macosSilicon: 'macOS Silicon',
+  macosSiliconShort: 'Silicon',
+  macosIntel: 'macOS Intel',
+  macosIntelHint: 'Intel DMG',
+  macosIntelShort: 'Intel',
   linux: 'Linux',
   linuxHint: 'x86_64 tarball',
   ios: 'iOS',
   android: 'Android',
   download: 'Download',
   bannerLead: 'A desktop SIP phone for everyday calling. Register to a PBX or SIP provider, or call by IP. Windows, macOS, iOS, and Android.',
-  platformsNote: 'Windows 64-bit, macOS Apple Silicon, and Linux x86_64.',
+  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel, and Linux x86_64.',
   screensTitle: 'Skins and screens',
   screensIntro: 'Windows and macOS builds with IXC Day, IXC Night, Heatwave, and Lilac Soda. Light and dark mode switch in the app.',
   screensHint: 'Scroll sideways to see every dialer and contacts screen.',
@@ -90,7 +100,7 @@ const en: IxcSipPageCopy = {
   ],
   startTitle: 'Start in a few steps',
   startSteps: [
-    'Download the installer for Windows, macOS Apple Silicon, or Linux.',
+    'Download the installer for Windows, macOS Silicon, macOS Intel, or Linux.',
     'Install and open ixcSIP.',
     'Add a SIP account: display name, username, domain, registrar, and password. Default transport is UDP; TCP is available.',
     'Or skip registration and call an IP address, domain, or SIP URI directly.',
@@ -140,7 +150,7 @@ const en: IxcSipPageCopy = {
   faq: [
     {
       q: 'Is ixcSIP a SIP client?',
-      a: 'Yes. ixcSIP is a SIP softphone you install on your computer. This release is a desktop app for Windows 64-bit, macOS Apple Silicon, and Linux x86_64.'
+      a: 'Yes. ixcSIP is a SIP softphone you install on your computer. This release is a desktop app for Windows 64-bit, macOS Apple Silicon, macOS Intel, and Linux x86_64.'
     },
     {
       q: 'Do I need a SIP provider or PBX?',
@@ -152,7 +162,7 @@ const en: IxcSipPageCopy = {
     },
     {
       q: 'Which Mac build should I download?',
-      a: 'Download the Apple Silicon DMG.'
+      a: 'Apple Silicon Macs use the Silicon DMG. Intel Macs use the Intel DMG.'
     },
     {
       q: 'How do updates work?',
@@ -185,13 +195,18 @@ const ru: IxcSipPageCopy = {
   windowsHint: 'установщик 64-bit',
   macos: 'macOS',
   macosHint: 'DMG для Apple Silicon',
+  macosSilicon: 'macOS Silicon',
+  macosSiliconShort: 'Silicon',
+  macosIntel: 'macOS Intel',
+  macosIntelHint: 'DMG для Intel',
+  macosIntelShort: 'Intel',
   linux: 'Linux',
   linuxHint: 'архив x86_64',
   ios: 'iOS',
   android: 'Android',
   download: 'Скачать',
   bannerLead: 'Настольный SIP-телефон для повседневных звонков. Регистрация на АТС или у SIP-провайдера, либо вызов по IP. Windows, macOS, iOS и Android.',
-  platformsNote: 'Windows 64-bit, macOS Apple Silicon и Linux x86_64.',
+  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel и Linux x86_64.',
   screensTitle: 'Скины и экраны',
   screensIntro: 'Сборки Windows и macOS со скинами IXC Day, IXC Night, Heatwave и Lilac Soda. Светлый и тёмный режим переключаются в приложении.',
   screensHint: 'Прокрутите в сторону, чтобы увидеть все экраны набора номера и контактов.',
@@ -208,7 +223,7 @@ const ru: IxcSipPageCopy = {
   ],
   startTitle: 'Как начать',
   startSteps: [
-    'Скачайте установщик для Windows, macOS Apple Silicon или Linux.',
+    'Скачайте установщик для Windows, macOS Silicon, macOS Intel или Linux.',
     'Установите и откройте ixcSIP.',
     'Добавьте SIP-аккаунт: отображаемое имя, логин, домен, регистратор и пароль. Транспорт по умолчанию — UDP; доступен TCP.',
     'Или без регистрации позвоните на IP-адрес, домен или SIP URI.',
@@ -258,7 +273,7 @@ const ru: IxcSipPageCopy = {
   faq: [
     {
       q: 'ixcSIP — это SIP-клиент?',
-      a: 'Да. ixcSIP — SIP-софтфон для компьютера. Этот релиз — настольное приложение для Windows 64-bit, macOS Apple Silicon и Linux x86_64.'
+      a: 'Да. ixcSIP — SIP-софтфон для компьютера. Этот релиз — настольное приложение для Windows 64-bit, macOS Apple Silicon, macOS Intel и Linux x86_64.'
     },
     {
       q: 'Нужен ли SIP-провайдер или АТС?',
@@ -270,7 +285,7 @@ const ru: IxcSipPageCopy = {
     },
     {
       q: 'Какую сборку Mac скачивать?',
-      a: 'Скачайте DMG для Apple Silicon.'
+      a: 'Для Mac на Apple Silicon — DMG Silicon. Для Mac на Intel — DMG Intel.'
     },
     {
       q: 'Как работают обновления?',
@@ -303,13 +318,18 @@ const uk: IxcSipPageCopy = {
   windowsHint: 'інсталятор 64-bit',
   macos: 'macOS',
   macosHint: 'DMG для Apple Silicon',
+  macosSilicon: 'macOS Silicon',
+  macosSiliconShort: 'Silicon',
+  macosIntel: 'macOS Intel',
+  macosIntelHint: 'DMG для Intel',
+  macosIntelShort: 'Intel',
   linux: 'Linux',
   linuxHint: 'архів x86_64',
   ios: 'iOS',
   android: 'Android',
   download: 'Завантажити',
   bannerLead: 'Настільний SIP-телефон для щоденних дзвінків. Реєстрація на АТС або в SIP-провайдера, або виклик за IP. Windows, macOS, iOS і Android.',
-  platformsNote: 'Windows 64-bit, macOS Apple Silicon і Linux x86_64.',
+  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel і Linux x86_64.',
   screensTitle: 'Скіни та екрани',
   screensIntro: 'Збірки Windows і macOS зі скінами IXC Day, IXC Night, Heatwave і Lilac Soda. Світлий і темний режим перемикаються в застосунку.',
   screensHint: 'Прокрутіть убік, щоб побачити всі екрани набору номера та контактів.',
@@ -326,7 +346,7 @@ const uk: IxcSipPageCopy = {
   ],
   startTitle: 'Як почати',
   startSteps: [
-    'Завантажте інсталятор для Windows, macOS Apple Silicon або Linux.',
+    'Завантажте інсталятор для Windows, macOS Silicon, macOS Intel або Linux.',
     'Встановіть і відкрийте ixcSIP.',
     'Додайте SIP-акаунт: відображуване ім’я, логін, домен, реєстратор і пароль. Транспорт за замовчуванням — UDP; доступний TCP.',
     'Або без реєстрації зателефонуйте на IP-адресу, домен чи SIP URI.',
@@ -376,7 +396,7 @@ const uk: IxcSipPageCopy = {
   faq: [
     {
       q: 'ixcSIP — це SIP-клієнт?',
-      a: 'Так. ixcSIP — SIP-софтфон для комп’ютера. Цей реліз — настільний застосунок для Windows 64-bit, macOS Apple Silicon і Linux x86_64.'
+      a: 'Так. ixcSIP — SIP-софтфон для комп’ютера. Цей реліз — настільний застосунок для Windows 64-bit, macOS Apple Silicon, macOS Intel і Linux x86_64.'
     },
     {
       q: 'Чи потрібен SIP-провайдер або АТС?',
@@ -388,7 +408,7 @@ const uk: IxcSipPageCopy = {
     },
     {
       q: 'Яку збірку Mac завантажувати?',
-      a: 'Завантажте DMG для Apple Silicon.'
+      a: 'Для Mac на Apple Silicon — DMG Silicon. Для Mac на Intel — DMG Intel.'
     },
     {
       q: 'Як працюють оновлення?',
@@ -421,13 +441,18 @@ const zh: IxcSipPageCopy = {
   windowsHint: '64 位安装程序',
   macos: 'macOS',
   macosHint: 'Apple Silicon DMG',
+  macosSilicon: 'macOS Silicon',
+  macosSiliconShort: 'Silicon',
+  macosIntel: 'macOS Intel',
+  macosIntelHint: 'Intel DMG',
+  macosIntelShort: 'Intel',
   linux: 'Linux',
   linuxHint: 'x86_64 压缩包',
   ios: 'iOS',
   android: 'Android',
   download: '下载',
   bannerLead: '面向日常通话的桌面 SIP 电话。可注册到 PBX 或 SIP 服务商，或按 IP 呼叫。支持 Windows、macOS、iOS 与 Android。',
-  platformsNote: 'Windows 64 位、macOS Apple Silicon 与 Linux x86_64。',
+  platformsNote: 'Windows 64 位、macOS Apple Silicon、macOS Intel 与 Linux x86_64。',
   screensTitle: '皮肤与界面',
   screensIntro: 'Windows 与 macOS 版本提供 IXC Day、IXC Night、Heatwave 与 Lilac Soda 皮肤。可在应用内切换浅色与深色模式。',
   screensHint: '左右滑动即可查看全部拨号盘与联系人界面。',
@@ -444,7 +469,7 @@ const zh: IxcSipPageCopy = {
   ],
   startTitle: '几步即可开始',
   startSteps: [
-    '下载 Windows、macOS Apple Silicon 或 Linux 安装包。',
+    '下载 Windows、macOS Silicon、macOS Intel 或 Linux 安装包。',
     '安装并打开 ixcSIP。',
     '添加 SIP 账户：显示名、用户名、域名、注册服务器和密码。默认传输为 UDP，也可使用 TCP。',
     '或不注册，直接呼叫 IP 地址、域名或 SIP URI。',
@@ -494,7 +519,7 @@ const zh: IxcSipPageCopy = {
   faq: [
     {
       q: 'ixcSIP 是 SIP 客户端吗？',
-      a: '是。ixcSIP 是安装在电脑上的 SIP 软电话。此版本为 Windows 64 位、macOS Apple Silicon 和 Linux x86_64 桌面应用。'
+      a: '是。ixcSIP 是安装在电脑上的 SIP 软电话。此版本为 Windows 64 位、macOS Apple Silicon、macOS Intel 和 Linux x86_64 桌面应用。'
     },
     {
       q: '是否需要 SIP 服务商或 PBX？',
@@ -506,7 +531,7 @@ const zh: IxcSipPageCopy = {
     },
     {
       q: '应下载哪个 Mac 构建？',
-      a: '请下载 Apple Silicon DMG。'
+      a: 'Apple Silicon Mac 请下载 Silicon DMG。Intel Mac 请下载 Intel DMG。'
     },
     {
       q: '更新如何工作？',

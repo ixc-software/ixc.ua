@@ -13,8 +13,9 @@ const PACKS: {
   href: string;
   file: string;
   logo: 'windows' | 'macos' | 'linux';
-  labelKey: 'windows' | 'macos' | 'linux';
-  hintKey: 'windowsHint' | 'macosHint' | 'linuxHint';
+  labelKey: 'windows' | 'macosSilicon' | 'macosIntel' | 'linux';
+  hintKey: 'windowsHint' | 'macosHint' | 'macosIntelHint' | 'linuxHint';
+  compactKey: 'windows' | 'macosSiliconShort' | 'macosIntelShort' | 'linux';
 }[] = [
   {
     id: 'windows',
@@ -22,15 +23,26 @@ const PACKS: {
     file: 'ixcsip-free-windows-x64.exe',
     logo: 'windows',
     labelKey: 'windows',
-    hintKey: 'windowsHint'
+    hintKey: 'windowsHint',
+    compactKey: 'windows'
   },
   {
     id: 'macosDmg',
     href: IXCSIP_DOWNLOADS.macosDmg,
     file: 'ixcsip-free-macos-arm64.dmg',
     logo: 'macos',
-    labelKey: 'macos',
-    hintKey: 'macosHint'
+    labelKey: 'macosSilicon',
+    hintKey: 'macosHint',
+    compactKey: 'macosSiliconShort'
+  },
+  {
+    id: 'macosIntelDmg',
+    href: IXCSIP_DOWNLOADS.macosIntelDmg,
+    file: 'ixcsip-free-macos-x86_64.dmg',
+    logo: 'macos',
+    labelKey: 'macosIntel',
+    hintKey: 'macosIntelHint',
+    compactKey: 'macosIntelShort'
   },
   {
     id: 'linux',
@@ -38,7 +50,8 @@ const PACKS: {
     file: 'ixcsip-free-linux-x86_64.tar.gz',
     logo: 'linux',
     labelKey: 'linux',
-    hintKey: 'linuxHint'
+    hintKey: 'linuxHint',
+    compactKey: 'linux'
   }
 ];
 
@@ -70,7 +83,10 @@ export function IxcSipDownloads({
             aria-label={`${copy.download} ${copy[pack.labelKey]}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <PackLogo kind={pack.logo} size={28} />
+            <span className="ixcsip-card-download-icon">
+              <PackLogo kind={pack.logo} size={22} />
+            </span>
+            <strong>{copy[pack.compactKey]}</strong>
             <span>{copy.download}</span>
           </a>
         ))}

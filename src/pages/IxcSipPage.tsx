@@ -179,7 +179,7 @@ export function IxcSipPage() {
             <IxcSipMarkdown
               content={release.specifications
                 .split('\n')
-                .filter((line) => !/PJSIP/i.test(line))
+                .filter((line) => !/PJSIP/i.test(line) && !/\.zip\b/i.test(line))
                 .join('\n')}
             />
           ) : (
