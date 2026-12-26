@@ -1,6 +1,6 @@
 # ixcSIP specifications
 
-Current version: **0.1.6**
+Current version: **0.1.7**
 
 ixcSIP Free is a desktop SIP softphone from IXC. It is a phone app
 for Windows, macOS, and Linux. It is not a SIP server and not a billing
@@ -30,7 +30,7 @@ Linux builds are x86_64. Windows builds are 64-bit.
 | Item | Detail |
 |------|--------|
 | Product | ixcSIP Free desktop softphone |
-| Version | 0.1.6 |
+| Version | 0.1.7 |
 | Editions on the site | Free desktop packages |
 | Paid edition | Separate product later; no paid installer is published |
 | SIP stack | Standard SIP for desktop calling |
@@ -50,11 +50,13 @@ Linux builds are x86_64. Windows builds are 64-bit.
 | Contacts | Save a number from the dialer or history. | Available now |
 | Hold, mute, transfer, DTMF keypad | Hold a call, mute it, transfer it, send keypad tones. | Available now |
 | Call recording | Record a call. The file is saved on this computer. | Available now |
+| Hide caller ID on outgoing calls | Each SIP account can hide your number. Choose Anonymous or a Privacy request. The PBX must allow it. | Available now |
+| Hide incoming caller ID | Settings can replace the caller number with your own text on incoming calls, the in-call screen, and the call log. | Available now |
 | TLS and SRTP | Encrypted SIP and encrypted call audio. | Later |
 | In-app update | The Update button installs a newer published build. | Available now |
 
-Account fields include display name, username, domain, login name, proxy,
-dial prefix, dial plan, and transport. Default transport is UDP. TCP is available.
+Account fields include display name, username, domain, registrar, login name, proxy,
+dial prefix, dial plan, hide caller ID, and transport. Default transport is UDP. TCP is available.
 TLS transport is later work.
 
 ## Network
@@ -100,10 +102,11 @@ off and change the order in Settings.
 | Screen | What you do there | Status |
 |--------|-------------------|--------|
 | Dialer | Type a number, use the phone keypad, start a call. | Available now |
-| Incoming call | See who is calling. Answer or decline. | Available now |
+| Incoming call | See who is calling, or the hidden caller ID text. Answer or decline. | Available now |
 | In call | Mute, keypad, hold, transfer, record, hang up, timer, mic and speaker. | Available now |
 | Contacts, history, statistics | Find people, redial, see call counts. | Available now |
-| Accounts and settings | Accounts, NAT, codecs, audio devices, skin, about. | Available now |
+| Accounts and settings | Accounts, hide caller ID, NAT, codecs, audio devices, skin, about. | Available now |
+| IXC API | If you use IXC, save the IXC API URL and key so IXC can send the phone setup and allow this computer's public IP address. | Available now |
 | Skins | Light IXC Day, dark IXC Night, plus Heatwave and Lilac Soda. Switch without restart. | Available now |
 | Text size | Make text larger or smaller. The size is remembered. | Available now |
 | Logo | Clicking the ixc logo opens https://ixc.ua. | Available now |

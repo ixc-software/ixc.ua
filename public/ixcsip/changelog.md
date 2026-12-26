@@ -1,8 +1,24 @@
 # ixcSIP changelog
 
-Current version: **0.1.6**
+Current version: **0.1.7**
 
 Each version lists what changed in plain words.
+
+## 0.1.8 — 2026-12-26
+
+Hide caller ID
+
+- Each SIP account can hide your number on outgoing calls. You can send the call as Anonymous, or ask the server to hide the number.
+- Settings can hide the caller number on incoming calls, the in-call screen, and the call log. You choose the text that replaces the number.
+
+## 0.1.7 — 2026-12-26
+
+IXC API connection in Settings
+
+- Settings starts with IXC API URL and IXC API KEY. Each field has a short help note.
+- If you use IXC, those details let IXC send the phone setup and allow this computer's public IP address.
+- Connect appears when both fields are filled. The app saves them only if the IXC health check returns a valid JSON reply.
+- You can delete the saved IXC API URL and key.
 
 ## 0.1.6 — 2026-12-25
 
