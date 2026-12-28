@@ -6,15 +6,26 @@ export interface PrivacySection {
 }
 
 /** English privacy policy — governing language for IXC Software Distribution Corp. */
-export const PRIVACY_POLICY_LAST_UPDATED = 'May 28, 2026';
+export const PRIVACY_POLICY_LAST_UPDATED = 'December 28, 2026';
 
 export const privacyPolicySectionsEn: PrivacySection[] = [
   {
     id: 'introduction',
     title: 'Introduction',
     paragraphs: [
-      'IXC Software Distribution Corp. ("IXC," "we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, disclose, and protect personal information when you visit our website at ixc.ua (the "Site"), contact us, or otherwise interact with us online in connection with the Site.',
-      'This policy applies to visitors and prospects who use the Site. If you are a customer using IXC Softswitch or other IXC products under a separate agreement, additional terms in your contract, order form, or data processing addendum may also apply to operational and call-related data processed in those services.',
+      'IXC Software Distribution Corp. ("IXC," "we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, disclose, and protect personal information when you visit our website at ixc.ua (the "Site"), use the ixcSIP app, contact us, or otherwise interact with us.',
+      'This policy applies to visitors and prospects who use the Site, and to people who use the ixcSIP softphone on Android, iPhone, Windows, macOS, or Linux. If you are a customer using IXC Softswitch or other IXC products under a separate agreement, additional terms in your contract, order form, or data processing addendum may also apply to operational and call-related data processed in those services.',
+    ],
+  },
+  {
+    id: 'ixcsip',
+    title: 'ixcSIP App',
+    paragraphs: [
+      'ixcSIP is a SIP softphone. It does not require an IXC account. You can add a SIP account from your PBX or provider, or call an IP address, domain, or SIP URI.',
+      'ixcSIP stores SIP account details, contacts, call history, settings, and any call recordings you make on your device. IXC does not receive those files from the app.',
+      'When you place or receive a call, the app sends call audio, the SIP username, the display name, and the number or SIP address to the SIP server or destination you configured. That server is operated by you or your provider, not by IXC, unless you choose to connect the optional IXC API.',
+      'If you enter an IXC API URL and key, the app sends that key to the IXC server you named so it can check the connection. The app uses the microphone only for SIP calls. It does not show ads and does not use analytics or advertising SDKs.',
+      'To delete ixcSIP data on the device, delete SIP accounts, contacts, history, and recordings in the app, or uninstall the app. To ask IXC to delete any personal information you sent us by email, write to sales@ixc.ua. We delete that correspondence when it is no longer needed for support, legal, or business records. Call records held by your SIP provider stay with that provider.',
     ],
   },
   {
