@@ -162,7 +162,7 @@ const en: Record<ProductSlug, ProductPageCopy> = {
       'SIP accounts and registration to a PBX or SIP server',
       'Direct IP, domain, and SIP URI calls',
       'Incoming and outgoing calls with hold, transfer, and DTMF',
-      'Windows 64-bit, macOS Apple Silicon, macOS Intel, and Linux x86_64 packages',
+      'Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64, and Android on Google Play',
       'Live version, specifications, and changelog from the published release'
     ]
   },
@@ -375,7 +375,7 @@ const ru: Record<ProductSlug, ProductPageCopy> = {
       'SIP-аккаунты и регистрация на АТС или SIP-сервере',
       'Прямые вызовы по IP, домену и SIP URI',
       'Входящие и исходящие вызовы, удержание, перевод и DTMF',
-      'Пакеты Windows 64-bit, macOS Apple Silicon, macOS Intel и Linux x86_64',
+      'Пакеты Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64 и Android в Google Play',
       'Актуальная версия, спецификации и список изменений из опубликованного релиза'
     ]
   },
@@ -588,7 +588,7 @@ const uk: Record<ProductSlug, ProductPageCopy> = {
       'SIP-акаунти та реєстрація на АТС або SIP-сервері',
       'Прямі виклики за IP, доменом і SIP URI',
       'Вхідні та вихідні виклики, утримання, переведення та DTMF',
-      'Пакети Windows 64-bit, macOS Apple Silicon, macOS Intel і Linux x86_64',
+      'Пакети Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64 і Android у Google Play',
       'Актуальна версія, специфікації та журнал змін з опублікованого релізу'
     ]
   },
@@ -801,7 +801,7 @@ const zh: Record<ProductSlug, ProductPageCopy> = {
       'SIP 账户，可注册到 PBX 或 SIP 服务器',
       '按 IP、域名和 SIP URI 直呼',
       '呼入呼出，支持保持、转移与 DTMF',
-      'Windows 64 位、macOS Apple Silicon、macOS Intel 与 Linux x86_64 安装包',
+      'Windows 64 位、macOS Apple Silicon、macOS Intel、Linux x86_64，以及 Google Play 上的 Android',
       '从已发布版本读取实时版本号、规格与更新日志'
     ]
   },

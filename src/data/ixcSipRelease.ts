@@ -1,4 +1,5 @@
 export const IXCSIP_RELEASE_ORIGIN = 'https://ixc.ua/ixcsip';
+export const IXCSIP_PLAY_STORE = 'https://play.google.com/store/apps/details?id=ua.ixc.sip.android';
 
 export const IXCSIP_DOWNLOADS = {
   windows: `${IXCSIP_RELEASE_ORIGIN}/ixcsip-free-windows-x64.exe`,

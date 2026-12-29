@@ -21,6 +21,7 @@ import { IxcSipDownloads } from '../components/IxcSipDownloads';
 import { IxcSipMarkdown } from '../components/IxcSipMarkdown';
 import { IxcSipScreens } from '../components/IxcSipScreens';
 import { AndroidLogo, AppleLogo, WindowsLogo } from '../components/OsLogos';
+import { IXCSIP_PLAY_STORE } from '../data/ixcSipRelease';
 
 const HERO_CARDS = [
   { src: '/products/ixcsip-ui/windows-ixc-night-dialer.webp', alt: 'ixcSIP Windows IXC Night dialer' },
@@ -63,7 +64,9 @@ export function IxcSipPage() {
                 <span><WindowsLogo size={22} title="" /> {copy.windows}</span>
                 <span><AppleLogo size={22} title="" /> {copy.macos}</span>
                 <span><AppleLogo size={22} title="" /> {copy.ios}</span>
-                <span><AndroidLogo size={22} title="" /> {copy.android}</span>
+                <a href={IXCSIP_PLAY_STORE} target="_blank" rel="noopener noreferrer">
+                  <AndroidLogo size={22} title="" /> {copy.android}
+                </a>
               </div>
               <a href="#download" className="btn btn-primary ixcsip-hero-cta">
                 {copy.downloadTitle} <ArrowRight size={18} />

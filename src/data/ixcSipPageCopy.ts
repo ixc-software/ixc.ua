@@ -25,6 +25,8 @@ export interface IxcSipPageCopy {
   linuxHint: string;
   ios: string;
   android: string;
+  androidHint: string;
+  playStore: string;
   download: string;
   bannerLead: string;
   platformsNote: string;
@@ -81,9 +83,11 @@ const en: IxcSipPageCopy = {
   linuxHint: 'x86_64 tarball',
   ios: 'iOS',
   android: 'Android',
+  androidHint: 'Google Play',
+  playStore: 'Google Play',
   download: 'Download',
-  bannerLead: 'A desktop SIP phone for everyday calling. Register to a PBX or SIP provider, or call by IP. Windows, macOS, iOS, and Android.',
-  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel, and Linux x86_64.',
+  bannerLead: 'A SIP phone for everyday calling. Register to a PBX or SIP provider, or call by IP. Windows, macOS, and Android.',
+  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64, and Android on Google Play.',
   screensTitle: 'Skins and screens',
   screensIntro: 'Windows and macOS builds with IXC Day, IXC Night, Heatwave, and Lilac Soda. Light and dark mode switch in the app.',
   screensHint: 'Scroll sideways to see every dialer and contacts screen.',
@@ -100,7 +104,7 @@ const en: IxcSipPageCopy = {
   ],
   startTitle: 'Start in a few steps',
   startSteps: [
-    'Download the installer for Windows, macOS Silicon, macOS Intel, or Linux.',
+    'Download the installer for Windows, macOS Silicon, macOS Intel, or Linux, or get Android from Google Play.',
     'Install and open ixcSIP.',
     'Add a SIP account: display name, username, domain, registrar, and password. Default transport is UDP; TCP is available.',
     'Or skip registration and call an IP address, domain, or SIP URI directly.',
@@ -141,7 +145,7 @@ const en: IxcSipPageCopy = {
     'Pre-call and post-call reminders for the operator on the client side',
     'Live balance for the operator on the client side',
     'Any proposed customizations can be implemented',
-    'iOS and Android versions are possible',
+    'iOS version is possible',
     'Hide the dialing number for the operator, one button to call, and next call in a batch of numbers',
     'Daily plans for operators',
     'Bulk notifications to operators'
@@ -150,7 +154,7 @@ const en: IxcSipPageCopy = {
   faq: [
     {
       q: 'Is ixcSIP a SIP client?',
-      a: 'Yes. ixcSIP is a SIP softphone you install on your computer. This release is a desktop app for Windows 64-bit, macOS Apple Silicon, macOS Intel, and Linux x86_64.'
+      a: 'Yes. ixcSIP is a SIP softphone for Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64, and Android on Google Play.'
     },
     {
       q: 'Do I need a SIP provider or PBX?',
@@ -204,9 +208,11 @@ const ru: IxcSipPageCopy = {
   linuxHint: 'архив x86_64',
   ios: 'iOS',
   android: 'Android',
+  androidHint: 'Google Play',
+  playStore: 'Google Play',
   download: 'Скачать',
-  bannerLead: 'Настольный SIP-телефон для повседневных звонков. Регистрация на АТС или у SIP-провайдера, либо вызов по IP. Windows, macOS, iOS и Android.',
-  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel и Linux x86_64.',
+  bannerLead: 'SIP-телефон для повседневных звонков. Регистрация на АТС или у SIP-провайдера, либо вызов по IP. Windows, macOS и Android.',
+  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64 и Android в Google Play.',
   screensTitle: 'Скины и экраны',
   screensIntro: 'Сборки Windows и macOS со скинами IXC Day, IXC Night, Heatwave и Lilac Soda. Светлый и тёмный режим переключаются в приложении.',
   screensHint: 'Прокрутите в сторону, чтобы увидеть все экраны набора номера и контактов.',
@@ -223,7 +229,7 @@ const ru: IxcSipPageCopy = {
   ],
   startTitle: 'Как начать',
   startSteps: [
-    'Скачайте установщик для Windows, macOS Silicon, macOS Intel или Linux.',
+    'Скачайте установщик для Windows, macOS Silicon, macOS Intel или Linux, либо Android из Google Play.',
     'Установите и откройте ixcSIP.',
     'Добавьте SIP-аккаунт: отображаемое имя, логин, домен, регистратор и пароль. Транспорт по умолчанию — UDP; доступен TCP.',
     'Или без регистрации позвоните на IP-адрес, домен или SIP URI.',
@@ -264,7 +270,7 @@ const ru: IxcSipPageCopy = {
     'Напоминания оператору до и после звонка на стороне клиента',
     'Живой баланс для оператора на стороне клиента',
     'Любые предложенные доработки можно реализовать',
-    'Возможны версии для iOS и Android',
+    'Возможна версия для iOS',
     'Скрыть набираемый номер для оператора, одна кнопка для звонка, следующий номер в пакете',
     'Планы для операторов на день',
     'Массовые уведомления операторам'
@@ -273,7 +279,7 @@ const ru: IxcSipPageCopy = {
   faq: [
     {
       q: 'ixcSIP — это SIP-клиент?',
-      a: 'Да. ixcSIP — SIP-софтфон для компьютера. Этот релиз — настольное приложение для Windows 64-bit, macOS Apple Silicon, macOS Intel и Linux x86_64.'
+      a: 'Да. ixcSIP — SIP-софтфон для Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64 и Android в Google Play.'
     },
     {
       q: 'Нужен ли SIP-провайдер или АТС?',
@@ -327,9 +333,11 @@ const uk: IxcSipPageCopy = {
   linuxHint: 'архів x86_64',
   ios: 'iOS',
   android: 'Android',
+  androidHint: 'Google Play',
+  playStore: 'Google Play',
   download: 'Завантажити',
-  bannerLead: 'Настільний SIP-телефон для щоденних дзвінків. Реєстрація на АТС або в SIP-провайдера, або виклик за IP. Windows, macOS, iOS і Android.',
-  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel і Linux x86_64.',
+  bannerLead: 'SIP-телефон для щоденних дзвінків. Реєстрація на АТС або в SIP-провайдера, або виклик за IP. Windows, macOS і Android.',
+  platformsNote: 'Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64 і Android у Google Play.',
   screensTitle: 'Скіни та екрани',
   screensIntro: 'Збірки Windows і macOS зі скінами IXC Day, IXC Night, Heatwave і Lilac Soda. Світлий і темний режим перемикаються в застосунку.',
   screensHint: 'Прокрутіть убік, щоб побачити всі екрани набору номера та контактів.',
@@ -346,7 +354,7 @@ const uk: IxcSipPageCopy = {
   ],
   startTitle: 'Як почати',
   startSteps: [
-    'Завантажте інсталятор для Windows, macOS Silicon, macOS Intel або Linux.',
+    'Завантажте інсталятор для Windows, macOS Silicon, macOS Intel або Linux, або Android з Google Play.',
     'Встановіть і відкрийте ixcSIP.',
     'Додайте SIP-акаунт: відображуване ім’я, логін, домен, реєстратор і пароль. Транспорт за замовчуванням — UDP; доступний TCP.',
     'Або без реєстрації зателефонуйте на IP-адресу, домен чи SIP URI.',
@@ -387,7 +395,7 @@ const uk: IxcSipPageCopy = {
     'Нагадування оператору до і після дзвінка на боці клієнта',
     'Живий баланс для оператора на боці клієнта',
     'Будь-які запропоновані доопрацювання можна реалізувати',
-    'Можливі версії для iOS та Android',
+    'Можлива версія для iOS',
     'Приховати набраний номер для оператора, одна кнопка для дзвінка, наступний номер у пакеті',
     'Плани для операторів на день',
     'Масові сповіщення операторам'
@@ -396,7 +404,7 @@ const uk: IxcSipPageCopy = {
   faq: [
     {
       q: 'ixcSIP — це SIP-клієнт?',
-      a: 'Так. ixcSIP — SIP-софтфон для комп’ютера. Цей реліз — настільний застосунок для Windows 64-bit, macOS Apple Silicon, macOS Intel і Linux x86_64.'
+      a: 'Так. ixcSIP — SIP-софтфон для Windows 64-bit, macOS Apple Silicon, macOS Intel, Linux x86_64 і Android у Google Play.'
     },
     {
       q: 'Чи потрібен SIP-провайдер або АТС?',
@@ -450,9 +458,11 @@ const zh: IxcSipPageCopy = {
   linuxHint: 'x86_64 压缩包',
   ios: 'iOS',
   android: 'Android',
+  androidHint: 'Google Play',
+  playStore: 'Google Play',
   download: '下载',
-  bannerLead: '面向日常通话的桌面 SIP 电话。可注册到 PBX 或 SIP 服务商，或按 IP 呼叫。支持 Windows、macOS、iOS 与 Android。',
-  platformsNote: 'Windows 64 位、macOS Apple Silicon、macOS Intel 与 Linux x86_64。',
+  bannerLead: '面向日常通话的 SIP 电话。可注册到 PBX 或 SIP 服务商，或按 IP 呼叫。支持 Windows、macOS 与 Android。',
+  platformsNote: 'Windows 64 位、macOS Apple Silicon、macOS Intel、Linux x86_64，以及 Google Play 上的 Android。',
   screensTitle: '皮肤与界面',
   screensIntro: 'Windows 与 macOS 版本提供 IXC Day、IXC Night、Heatwave 与 Lilac Soda 皮肤。可在应用内切换浅色与深色模式。',
   screensHint: '左右滑动即可查看全部拨号盘与联系人界面。',
@@ -469,7 +479,7 @@ const zh: IxcSipPageCopy = {
   ],
   startTitle: '几步即可开始',
   startSteps: [
-    '下载 Windows、macOS Silicon、macOS Intel 或 Linux 安装包。',
+    '下载 Windows、macOS Silicon、macOS Intel 或 Linux 安装包，或从 Google Play 获取 Android 版。',
     '安装并打开 ixcSIP。',
     '添加 SIP 账户：显示名、用户名、域名、注册服务器和密码。默认传输为 UDP，也可使用 TCP。',
     '或不注册，直接呼叫 IP 地址、域名或 SIP URI。',
@@ -510,7 +520,7 @@ const zh: IxcSipPageCopy = {
     '客户端为操作员提供呼叫前提醒与呼叫后提醒',
     '客户端为操作员显示实时余额',
     '客户提出的定制均可实现',
-    '可提供 iOS 与 Android 版本',
+    '可提供 iOS 版本',
     '对操作员隐藏拨打号码，一键呼叫，并在号码批次中进入下一通',
     '操作员每日计划',
     '向操作员批量发送通知'
@@ -519,7 +529,7 @@ const zh: IxcSipPageCopy = {
   faq: [
     {
       q: 'ixcSIP 是 SIP 客户端吗？',
-      a: '是。ixcSIP 是安装在电脑上的 SIP 软电话。此版本为 Windows 64 位、macOS Apple Silicon、macOS Intel 和 Linux x86_64 桌面应用。'
+      a: '是。ixcSIP 是 SIP 软电话，适用于 Windows 64 位、macOS Apple Silicon、macOS Intel、Linux x86_64，以及 Google Play 上的 Android。',
     },
     {
       q: '是否需要 SIP 服务商或 PBX？',

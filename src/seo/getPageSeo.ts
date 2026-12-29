@@ -245,7 +245,7 @@ export function getPageSeo(pathname: string, lang: Language, options?: GetPageSe
                 '@type': 'SoftwareApplication',
                 name: 'ixcSIP',
                 applicationCategory: 'CommunicationApplication',
-                operatingSystem: 'Windows, macOS, Linux',
+                operatingSystem: 'Windows, macOS, Linux, Android',
                 description: seoRoutes.products.ixcsip[lang].description,
                 url: getPageUrl(localizePath(path, lang)),
                 downloadUrl: 'https://ixc.ua/products/ixcsip',

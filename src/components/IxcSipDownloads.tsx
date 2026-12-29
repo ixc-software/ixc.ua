@@ -1,21 +1,26 @@
 import { Download } from 'lucide-react';
-import { AppleLogo, LinuxLogo, WindowsLogo } from './OsLogos';
+import { AppleLogo, LinuxLogo, PlayStoreLogo, WindowsLogo } from './OsLogos';
 import {
   formatDownloadSize,
   IXCSIP_DOWNLOADS,
+  IXCSIP_PLAY_STORE,
   type IxcSipDownloadId,
   type IxcSipRelease
 } from '../data/ixcSipRelease';
 import type { IxcSipPageCopy } from '../data/ixcSipPageCopy';
 
+type PackId = IxcSipDownloadId | 'android';
+
 const PACKS: {
-  id: IxcSipDownloadId;
+  id: PackId;
   href: string;
-  file: string;
-  logo: 'windows' | 'macos' | 'linux';
-  labelKey: 'windows' | 'macosSilicon' | 'macosIntel' | 'linux';
-  hintKey: 'windowsHint' | 'macosHint' | 'macosIntelHint' | 'linuxHint';
-  compactKey: 'windows' | 'macosSiliconShort' | 'macosIntelShort' | 'linux';
+  file?: string;
+  external?: boolean;
+  logo: 'windows' | 'macos' | 'linux' | 'play';
+  labelKey: 'windows' | 'macosSilicon' | 'macosIntel' | 'linux' | 'android';
+  hintKey: 'windowsHint' | 'macosHint' | 'macosIntelHint' | 'linuxHint' | 'androidHint';
+  compactKey: 'windows' | 'macosSiliconShort' | 'macosIntelShort' | 'linux' | 'android';
+  actionKey: 'download' | 'playStore';
 }[] = [
   {
     id: 'windows',
@@ -24,7 +29,8 @@ const PACKS: {
     logo: 'windows',
     labelKey: 'windows',
     hintKey: 'windowsHint',
-    compactKey: 'windows'
+    compactKey: 'windows',
+    actionKey: 'download'
   },
   {
     id: 'macosDmg',
@@ -33,7 +39,8 @@ const PACKS: {
     logo: 'macos',
     labelKey: 'macosSilicon',
     hintKey: 'macosHint',
-    compactKey: 'macosSiliconShort'
+    compactKey: 'macosSiliconShort',
+    actionKey: 'download'
   },
   {
     id: 'macosIntelDmg',
@@ -42,7 +49,8 @@ const PACKS: {
     logo: 'macos',
     labelKey: 'macosIntel',
     hintKey: 'macosIntelHint',
-    compactKey: 'macosIntelShort'
+    compactKey: 'macosIntelShort',
+    actionKey: 'download'
   },
   {
     id: 'linux',
@@ -51,14 +59,26 @@ const PACKS: {
     logo: 'linux',
     labelKey: 'linux',
     hintKey: 'linuxHint',
-    compactKey: 'linux'
+    compactKey: 'linux',
+    actionKey: 'download'
+  },
+  {
+    id: 'android',
+    href: IXCSIP_PLAY_STORE,
+    external: true,
+    logo: 'play',
+    labelKey: 'android',
+    hintKey: 'androidHint',
+    compactKey: 'android',
+    actionKey: 'playStore'
   }
 ];
 
-function PackLogo({ kind, size }: { kind: 'windows' | 'macos' | 'linux'; size: number }) {
-  if (kind === 'windows') return <WindowsLogo size={size} />;
-  if (kind === 'macos') return <AppleLogo size={size} />;
-  return <LinuxLogo size={size} />;
+function PackLogo({ kind, size }: { kind: 'windows' | 'macos' | 'linux' | 'play'; size: number }) {
+  if (kind === 'windows') return <WindowsLogo size={size} title="" />;
+  if (kind === 'macos') return <AppleLogo size={size} title="" />;
+  if (kind === 'play') return <PlayStoreLogo size={size} title="" />;
+  return <LinuxLogo size={size} title="" />;
 }
 
 export function IxcSipDownloads({
@@ -76,18 +96,20 @@ export function IxcSipDownloads({
         {PACKS.map((pack) => (
           <a
             key={pack.id}
-            className="ixcsip-card-download"
+            className={`ixcsip-card-download${pack.id === 'android' ? ' ixcsip-card-download--store' : ''}`}
             href={pack.href}
             download={pack.file}
-            title={`${copy.download} ${copy[pack.labelKey]}`}
-            aria-label={`${copy.download} ${copy[pack.labelKey]}`}
+            target={pack.external ? '_blank' : undefined}
+            rel={pack.external ? 'noopener noreferrer' : undefined}
+            title={`${copy[pack.actionKey]} ${copy[pack.labelKey]}`}
+            aria-label={`${copy[pack.actionKey]} ${copy[pack.labelKey]}`}
             onClick={(e) => e.stopPropagation()}
           >
             <span className="ixcsip-card-download-icon">
               <PackLogo kind={pack.logo} size={22} />
             </span>
             <strong>{copy[pack.compactKey]}</strong>
-            <span>{copy.download}</span>
+            <span>{copy[pack.actionKey]}</span>
           </a>
         ))}
       </div>
@@ -97,13 +119,15 @@ export function IxcSipDownloads({
   return (
     <div className="ixcsip-download-grid">
       {PACKS.map((pack) => {
-        const size = formatDownloadSize(release?.sizes[pack.id]);
+        const size = pack.id === 'android' ? null : formatDownloadSize(release?.sizes[pack.id]);
         return (
           <a
             key={pack.id}
             className="ixcsip-download-btn glass"
             href={pack.href}
             download={pack.file}
+            target={pack.external ? '_blank' : undefined}
+            rel={pack.external ? 'noopener noreferrer' : undefined}
           >
             <span className="ixcsip-download-logo">
               <PackLogo kind={pack.logo} size={40} />
@@ -117,7 +141,7 @@ export function IxcSipDownloads({
             </span>
             <span className="ixcsip-download-action">
               <Download size={18} />
-              {copy.download}
+              {copy[pack.actionKey]}
             </span>
           </a>
         );

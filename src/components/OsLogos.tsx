@@ -24,6 +24,18 @@ export function AppleLogo({ size = 28, title = 'macOS' }: LogoProps) {
   );
 }
 
+export function PlayStoreLogo({ size = 28, title = 'Google Play' }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden={title ? undefined : true} role="img">
+      {title ? <title>{title}</title> : null}
+      <path fill="#EA4335" d="M3.6 2.3c-.4.3-.6.8-.6 1.4v16.6c0 .6.2 1.1.6 1.4l9.3-9.7L3.6 2.3z" />
+      <path fill="#FBBC04" d="M16.3 15.1 13 11.9l-9.4 9.8c.4.3 1 .3 1.6 0l11.1-6.6z" />
+      <path fill="#4285F4" d="M20.2 10.7 16.3 8.4 12.9 12l3.4 3.5 3.9-2.3c1.1-.6 1.1-1.9 0-2.5z" />
+      <path fill="#34A853" d="M3.6 2.3 13 12l3.3-3.6L5.2 2.3C4.6 2 4 2 3.6 2.3z" />
+    </svg>
+  );
+}
+
 export function AndroidLogo({ size = 28, title = 'Android' }: LogoProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden={title ? undefined : true} role="img">

@@ -2468,8 +2468,15 @@
 
 .ixcsip-download-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+.ixcsip-card-download--store {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  min-height: 64px;
+  gap: 0.7rem;
 }
 
 .ixcsip-download-btn {
@@ -2657,7 +2664,8 @@
   margin: 1.25rem 0 1.5rem;
 }
 
-.ixcsip-hero-platforms span {
+.ixcsip-hero-platforms span,
+.ixcsip-hero-platforms a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -2668,6 +2676,11 @@
   color: #1c3249;
   font-size: 0.88rem;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.ixcsip-hero-platforms a:hover {
+  border-color: var(--accent-color);
 }
 
 .ixcsip-hero-cta {
