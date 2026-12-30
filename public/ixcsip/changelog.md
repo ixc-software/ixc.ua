@@ -1,8 +1,17 @@
 # ixcSIP changelog
 
-Current version: **1.0.1**
+Current version: **1.0.2**
 
 Each version lists what changed in plain words.
+
+## 1.0.2 — 2026-12-30
+
+Connect to IXC with a link
+
+- Your phone provider can send you a setup link or a QR code. Open it, and ixcSIP connects to IXC without typing the IXC API URL and key.
+- The app shows the server name and asks before it connects.
+- A setup link works once. If it has expired or was already used, the app tells you to ask for a new one.
+- Setup links work on Windows, Mac, Linux, iPhone, and Android.
 
 ## 1.0.1 — 2026-12-29
 

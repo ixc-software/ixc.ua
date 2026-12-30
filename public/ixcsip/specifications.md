@@ -1,6 +1,6 @@
 # ixcSIP specifications
 
-Current version: **1.0.1**
+Current version: **1.0.2**
 
 ixcSIP Free is a SIP softphone from IXC. It is a phone app
 for Windows, macOS, Linux, iPhone, and Android. It is not a SIP server and not a billing
@@ -30,7 +30,7 @@ Linux builds are x86_64. Windows builds are 64-bit.
 | Item | Detail |
 |------|--------|
 | Product | ixcSIP Free desktop softphone |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Editions on the site | Free desktop packages |
 | Paid edition | Separate product later; no paid installer is published |
 | SIP stack | Standard SIP for desktop calling |
@@ -107,6 +107,7 @@ off and change the order in Settings.
 | Contacts, history, statistics | Search contacts, find people, redial, see call counts. | Available now |
 | Accounts and settings | Accounts, hide caller ID, NAT, codecs, audio devices, skin, about. On iPhone, nested screens use a back button on the top left. | Available now |
 | IXC API | If you use IXC, save the IXC API URL and key so IXC can send the phone setup and allow this computer's public IP address. | Available now |
+| Setup link | Open a link or QR code from your phone provider, and the app connects to IXC. The app shows the server name and asks first. A link works once. | Available now |
 | Skins | Light IXC Day, dark IXC Night, plus Heatwave and Lilac Soda. The same list is on desktop, iPhone, and Android. Switch without restart. | Available now |
 | Text size | Make text larger or smaller. The size is remembered. | Available now |
 | Logo | Clicking the ixc logo opens https://ixc.ua. | Available now |
