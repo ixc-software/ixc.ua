@@ -53,6 +53,9 @@ const locale: Translations = {
     close: '关闭',
     copyLink: '复制链接',
     linkCopied: '链接已复制',
+    nextFilm: '下一部',
+    playNow: '立即播放',
+    cancelNext: '取消',
     films: {
       ny2027: {
         title: '圣诞快乐，迎接 2027',

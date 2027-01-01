@@ -13,6 +13,7 @@ import {
   absoluteAsset,
   filmFromHash,
   isoDuration,
+  nextReadyFilm,
   preferHd,
   showcaseFilmHash,
   showcaseSrc,
@@ -23,6 +24,8 @@ import {
 import './VideoShowcase.css';
 
 const VOLUME_KEY = 'ixc-showcase-volume-v2';
+const UP_NEXT_SEC = 5;
+const UP_NEXT_RING = 97.4;
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -99,6 +102,8 @@ export function VideoShowcase() {
   const [volume, setVolume] = useState(1);
   const [muted, setMuted] = useState(false);
   const [bufferBg, setBufferBg] = useState('rgba(255,255,255,0.22)');
+  const [upNext, setUpNext] = useState<ShowcaseFilm | null>(null);
+  const [upNextLeft, setUpNextLeft] = useState(UP_NEXT_SEC);
 
   const frameRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
@@ -159,6 +164,10 @@ export function VideoShowcase() {
     el.addEventListener('ended', () => {
       setPaused(true);
       setChrome(true);
+      const next = nextReadyFilm(filmRef.current.id);
+      if (!next) return;
+      setUpNext(next);
+      setUpNextLeft(UP_NEXT_SEC);
     });
     el.addEventListener('waiting', () => {
       setWaiting(true);
@@ -278,7 +287,21 @@ export function VideoShowcase() {
     loadSrc(el, next, time, true);
   };
 
+  const cancelUpNext = () => {
+    setUpNext(null);
+    setUpNextLeft(UP_NEXT_SEC);
+  };
+
+  const playUpNext = (item: ShowcaseFilm) => {
+    cancelUpNext();
+    writeFilmHash(item);
+    openFilm(item);
+  };
+  const playUpNextRef = useRef(playUpNext);
+  playUpNextRef.current = playUpNext;
+
   const togglePlay = () => {
+    if (upNext) cancelUpNext();
     if (!hasStarted.current || paused || videoRef.current?.ended) playFromGesture();
     else videoRef.current?.pause();
   };
@@ -368,6 +391,8 @@ export function VideoShowcase() {
     setCurrent(0);
     setDuration(film.durationSec);
     setBufferBg('rgba(255,255,255,0.22)');
+    setUpNext(null);
+    setUpNextLeft(UP_NEXT_SEC);
   }, [film.id, film.durationSec]);
 
   useEffect(() => {
@@ -434,11 +459,22 @@ export function VideoShowcase() {
   };
 
   const closeFilm = () => {
+    cancelUpNext();
     videoRef.current?.pause();
     if (document.fullscreenElement) void document.exitFullscreen();
     setOpen(false);
     writeFilmHash(null);
   };
+
+  useEffect(() => {
+    if (!upNext || !open) return;
+    if (upNextLeft <= 0) {
+      playUpNextRef.current(upNext);
+      return;
+    }
+    const timer = window.setTimeout(() => setUpNextLeft((value) => value - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [upNext, upNextLeft, open]);
 
   const shareFilm = async () => {
     const url = filmShareUrl(filmRef.current);
@@ -540,6 +576,7 @@ export function VideoShowcase() {
       if (!el || !hasStarted.current) return;
       const delta = event.key === 'ArrowRight' ? 5 : -5;
       const max = Number.isFinite(el.duration) ? el.duration : duration;
+      if (upNext) cancelUpNext();
       el.currentTime = Math.max(0, Math.min(max, el.currentTime + delta));
       setCurrent(el.currentTime);
     } else if (event.key === 'f' || event.key === 'F') {
@@ -633,7 +670,7 @@ export function VideoShowcase() {
         <div
           ref={frameRef}
           className="showcase-frame"
-          data-chrome={!started || chrome || paused ? 'open' : 'closed'}
+          data-chrome={!upNext && (!started || chrome || paused) ? 'open' : 'closed'}
           data-show-video={showVideo ? 'true' : 'false'}
           data-holiday={film.holiday ? 'true' : undefined}
           tabIndex={0}
@@ -660,7 +697,7 @@ export function VideoShowcase() {
           </picture>
           <div ref={slotRef} className="showcase-media" />
 
-          {playable && !failed && !waiting && (!started || paused) ? (
+          {playable && !upNext && !failed && !waiting && (!started || paused) ? (
             <button
               type="button"
               className="showcase-center"
@@ -685,7 +722,57 @@ export function VideoShowcase() {
             </div>
           ) : null}
 
-          {playable && started ? (
+          {upNext ? (
+            <div className="showcase-upnext" data-controls>
+              <p className="showcase-upnext-kicker">{t.showcase.nextFilm}</p>
+              <div className="showcase-upnext-card">
+                <picture>
+                  {upNext.tall && upNext.wide ? (
+                    <>
+                      <source media={PORTRAIT_MEDIA} srcSet={upNext.tall[vlang].poster} type="image/webp" />
+                      <img
+                        src={upNext.wide[vlang].poster}
+                        alt=""
+                        width={upNext.wide[vlang].posterWidth}
+                        height={upNext.wide[vlang].posterHeight}
+                      />
+                    </>
+                  ) : null}
+                </picture>
+                <div>
+                  <strong>{t.showcase.films[upNext.id].title}</strong>
+                  <p>{t.showcase.films[upNext.id].description}</p>
+                </div>
+              </div>
+              <div className="showcase-upnext-actions">
+                <button
+                  type="button"
+                  className="showcase-upnext-play"
+                  onClick={() => playUpNext(upNext)}
+                >
+                  <span className="showcase-upnext-count" aria-live="polite">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <circle className="showcase-upnext-track" cx="18" cy="18" r="15.5" />
+                      <circle
+                        className="showcase-upnext-value"
+                        cx="18"
+                        cy="18"
+                        r="15.5"
+                        style={{ strokeDashoffset: UP_NEXT_RING * (1 - upNextLeft / UP_NEXT_SEC) }}
+                      />
+                    </svg>
+                    <span>{upNextLeft}</span>
+                  </span>
+                  {t.showcase.playNow}
+                </button>
+                <button type="button" className="showcase-upnext-cancel" onClick={cancelUpNext}>
+                  {t.showcase.cancelNext}
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {playable && started && !upNext ? (
             <div className="showcase-chrome" data-controls>
               <button
                 type="button"
@@ -712,6 +799,7 @@ export function VideoShowcase() {
                   onPointerUp={() => { dragging.current = false; }}
                   onChange={(event) => {
                     const time = Number(event.target.value);
+                    if (upNext) cancelUpNext();
                     setCurrent(time);
                     const el = videoRef.current;
                     if (el && el.getAttribute('data-src')) el.currentTime = time;

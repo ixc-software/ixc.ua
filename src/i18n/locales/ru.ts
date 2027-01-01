@@ -53,6 +53,9 @@ const locale: Translations = {
     close: 'Закрыть',
     copyLink: 'Скопировать ссылку',
     linkCopied: 'Ссылка скопирована',
+    nextFilm: 'Следующий фильм',
+    playNow: 'Смотреть сейчас',
+    cancelNext: 'Отмена',
     films: {
       ny2027: {
         title: 'С Рождеством и с 2027 годом',

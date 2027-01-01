@@ -98,6 +98,13 @@ export function filmFromHash(hash: string): ShowcaseFilm | null {
   return SHOWCASE_FILMS.find((film) => film.slug === slug && film.status === 'ready') ?? null;
 }
 
+/** Next ready film after `id`, skipping coming-soon cards. Null at the end of the gallery. */
+export function nextReadyFilm(id: ShowcaseFilm['id']): ShowcaseFilm | null {
+  const index = SHOWCASE_FILMS.findIndex((film) => film.id === id);
+  if (index < 0) return null;
+  return SHOWCASE_FILMS.slice(index + 1).find((film) => film.status === 'ready') ?? null;
+}
+
 export function videoLanguage(language: Language): VideoLanguage {
   if (language === 'ru') return 'ru';
   if (language === 'zh') return 'zh';

@@ -53,6 +53,9 @@ const locale: Translations = {
     close: 'Close',
     copyLink: 'Copy link',
     linkCopied: 'Link copied',
+    nextFilm: 'Next film',
+    playNow: 'Play now',
+    cancelNext: 'Cancel',
     films: {
       ny2027: {
         title: 'Merry Christmas and 2027',

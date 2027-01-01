@@ -114,6 +114,9 @@ export interface Translations {
     close: string;
     copyLink: string;
     linkCopied: string;
+    nextFilm: string;
+    playNow: string;
+    cancelNext: string;
     films: {
       ny2027: { title: string; description: string };
       trafficDrop: { title: string; description: string };

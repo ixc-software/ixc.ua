@@ -53,6 +53,9 @@ const locale: Translations = {
     close: 'Закрити',
     copyLink: 'Скопіювати посилання',
     linkCopied: 'Посилання скопійовано',
+    nextFilm: 'Наступний фільм',
+    playNow: 'Дивитися зараз',
+    cancelNext: 'Скасувати',
     films: {
       ny2027: {
         title: 'З Різдвом і з 2027 роком',
